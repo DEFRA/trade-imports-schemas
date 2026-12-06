@@ -2,20 +2,5 @@
   "$schema": "https://github.com/IBM/audit-ci/raw/main/docs/schema.json",
   "high": true,
   "report-type": "summary",
-  "allowlist": [
-    {
-      "GHSA-ghv9-86vm-4v8m": {
-        "active": true,
-        "notes": "Windows-only command injection when spawning batch files; we only run cross-spawn in dev and CI tooling on Linux. Fix blocked upstream: npm min-release-age (7 days): cross-spawn 7.1.0 cannot be installed until 2026-12-05. Owner: Sam Farrington",
-        "expiry": "2026-12-08"
-      }
-    },
-    {
-      "GHSA-m6qr-m48x-3xhh": {
-        "active": true,
-        "notes": "cross-spawn argument injection on Windows via backslashes before a double quote; fix inside the npm cooldown. Fix blocked upstream: npm min-release-age (7 days): cross-spawn 7.1.0 cannot be installed until 2026-12-05 18:48 UTC. Owner: Sam Farrington",
-        "expiry": "2026-12-09"
-      }
-    }
-  ]
+  "allowlist": []
 }
