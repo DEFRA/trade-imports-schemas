@@ -22,6 +22,51 @@
       "code": "TATTOO",
       "label": "Tattoo",
       "description": "Defra code."
+    },
+    {
+      "code": "IDENTIFICATION_NUMBER",
+      "label": "Identification number",
+      "description": "Defra code."
+    },
+    {
+      "code": "FLOCK_ID",
+      "label": "Flock ID",
+      "description": "Defra code."
+    },
+    {
+      "code": "LEG_RING",
+      "label": "Leg ring or band",
+      "description": "Defra code."
+    },
+    {
+      "code": "MARK_CLIP",
+      "label": "Mark or clip",
+      "description": "Defra code."
+    },
+    {
+      "code": "UNIQUE_CODE",
+      "label": "Unique code",
+      "description": "Defra code."
+    },
+    {
+      "code": "CLASSIFICATION",
+      "label": "Classification",
+      "description": "Defra code. The breed or category chosen for the animal from its commodity's own list, carried on this slot because the trade product instance has no classification property of its own."
+    },
+    {
+      "code": "DESCRIPTION",
+      "label": "Description",
+      "description": "Defra code. Free text describing the animal, asked of commodities the mapping gives additional details."
+    },
+    {
+      "code": "IDENTIFICATION_DETAILS",
+      "label": "Identification details",
+      "description": "Defra code. Free text identifying the animal, asked of commodities the mapping gives additional details."
+    },
+    {
+      "code": "HATCHING_DATE",
+      "label": "Hatching date",
+      "description": "Defra code. The animal's hatching date as YYYY-MM-DD, carried on this slot because the trade product instance has no date property of its own."
     }
   ]
 }
