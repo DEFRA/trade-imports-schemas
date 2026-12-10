@@ -67,6 +67,36 @@
       "code": "HATCHING_DATE",
       "label": "Hatching date",
       "description": "Defra code. The animal's hatching date, as YYYY-MM-DD."
+    },
+    {
+      "code": "COLLECTION_DATE",
+      "label": "Collection date",
+      "description": "Defra code. The date the eggs were collected, as YYYY-MM-DD."
+    },
+    {
+      "code": "PRODUCTION_DATE",
+      "label": "Production date",
+      "description": "Defra code. The date the eggs were produced, as YYYY-MM-DD."
+    },
+    {
+      "code": "BIRD_BREED",
+      "label": "Bird breed",
+      "description": "Defra code. The breed of the bird, as free text."
+    },
+    {
+      "code": "EGG_MARK",
+      "label": "Egg mark",
+      "description": "Defra code. The mark carried by the egg."
+    },
+    {
+      "code": "IDENTIFICATION_MARK",
+      "label": "Identification mark",
+      "description": "Defra code. The mark identifying the consignment of eggs."
+    },
+    {
+      "code": "BATCH_NUMBER",
+      "label": "Batch number",
+      "description": "Defra code. The batch the eggs belong to."
     }
   ]
 }
