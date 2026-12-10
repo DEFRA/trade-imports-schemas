@@ -22,7 +22,7 @@ Descoped by PO (V4 Out of Scope Data Elements row 3). Onward legs from the UK po
 
 ### Animal Identifier - Wing Ring
 
-Descoped by PO (V4 Out of Scope Data Elements row 4). Wing Ring is not in the animal_identifier_types codelist values used by GBN-AG (no avian identifier in scope).
+Descoped by PO (V4 Out of Scope Data Elements row 4). Avian identifiers are in scope since EUDPA-811 — `FLOCK_ID`, `LEG_RING`, `MARK_CLIP` and `UNIQUE_CODE` are all in the codelist and all sent — but Wing Ring is not among them, so it has no `animal_identifier_types` value.
 
 ### Transit case (Reason for Import = Transit)
 
@@ -137,8 +137,8 @@ Each line's declared quantity sits in one slot, `productUnitQuantity`: a number 
           └── individualTradeProductInstance[]
               └── identifier[]
   ```
-- **Description:** Per-animal identifiers. Each animal is one `individualTradeProductInstance[]` entry on the trade line; within each, `identifier[]` carries one entry per identifier the animal holds. Each identifier entry has a `typeCode` (the kind of identifier), a `content` (the value), and a `urlId` pinning the `animal_identifier_types` codelist. Established typeCodes: `MICROCHIP`, `LEG_RING`, `PASSPORT`, `TATTOO`, `EAR_TAG`, `IDENTIFICATION_NUMBER`, `FLOCK_ID`, `MARK_CLIP` and `UNIQUE_CODE`, each the kind of identifier its commodity is asked for. Three more per-animal answers that are not strictly identifiers share the slot, because the trade product instance carries no property of its own for them: `CLASSIFICATION` (the breed or category chosen from the commodity's own list), `HATCHING_DATE` (as `YYYY-MM-DD`), and the free-text pair `IDENTIFICATION_DETAILS` and `DESCRIPTION`, which the journey asks of every commodity the mapping gives additional details. **Confirmed PIMS Commodity Species row 6.** Per-animal-per-identifier model: individualTradeProductInstance[] for animals, identifier[] for identifiers per animal. **Confirmed PIMS Commodity Species row 9.** Confirms per-animal-per-identifier child table model; same as the parent Animal Identifier row.
-- **From PIMS v0.3.0:** `urlId` names `https://codelists.tbc.defra.gov.uk/animal_identifier_types` (`schemas/codelists/gbn-ag-animal-identifier-types.json`), which lists every typeCode above. `typeCode` itself is an unconstrained string in the generic profile and in both PIMS profiles, so a new typeCode is a codelist entry rather than a schema change.
+- **Description:** Per-animal identifiers. Each animal is one `individualTradeProductInstance[]` entry on the trade line; within each, `identifier[]` carries one entry per identifier the animal holds. Each identifier entry has a `typeCode` (the kind of identifier), a `content` (the value), and a `urlId` pinning the `animal_identifier_types` codelist. Established typeCodes: `MICROCHIP`, `LEG_RING`, `PASSPORT`, `TATTOO`, `EAR_TAG`, `IDENTIFICATION_NUMBER`, `FLOCK_ID`, `MARK_CLIP` and `UNIQUE_CODE`, each the kind of identifier its commodity is asked for. Three more per-animal answers that are not strictly identifiers share the slot, because the trade product instance carries no property of its own for them: `CLASSIFICATION` (the breed or category chosen from the commodity's own list), `HATCHING_DATE` (as `YYYY-MM-DD`), and the free-text pair `IDENTIFICATION_DETAILS` and `DESCRIPTION`, which the journey asks of every commodity the agreed commodity mapping (Defra's "Animal and Germinal Identifiers" page) gives additional details. **Confirmed PIMS Commodity Species row 6.** Per-animal-per-identifier model: individualTradeProductInstance[] for animals, identifier[] for identifiers per animal. **Confirmed PIMS Commodity Species row 9.** Confirms per-animal-per-identifier child table model; same as the parent Animal Identifier row.
+- **From PIMS v0.3.0:** `urlId` names `https://codelists.tbc.defra.gov.uk/animal_identifier_types` (`schemas/codelists/gbn-ag-animal-identifier-types.json`), which lists every typeCode above and is the one home of that value space — the generic profile, the current PIMS profile and the data dictionary all point at it rather than restating it. `typeCode` itself is an unconstrained string in the generic profile and in every PIMS profile (v0.1.0 to v0.4.0), so a new typeCode is a codelist entry rather than a schema change.
 
 **Actions:**
 
@@ -431,8 +431,8 @@ Each line's declared quantity sits in one slot, `productUnitQuantity`: a number 
 "individualTradeProductInstance": [
   {
     "identifier": [
-      { "typeCode": "EAR_TAG",  "content": "UK123456789012", "urlId": "https://refdata.tbc.defra.gov.uk/animal_identifier_types" },
-      { "typeCode": "PASSPORT", "content": "UK123456789",    "urlId": "https://refdata.tbc.defra.gov.uk/animal_identifier_types" }
+      { "typeCode": "EAR_TAG",  "content": "UK123456789012", "urlId": "https://codelists.tbc.defra.gov.uk/animal_identifier_types" },
+      { "typeCode": "PASSPORT", "content": "UK123456789",    "urlId": "https://codelists.tbc.defra.gov.uk/animal_identifier_types" }
     ]
   }
 ]

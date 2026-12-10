@@ -43,10 +43,11 @@
  *   C4 ERROR  Defra term: schema shape vs context @type disagree
  *   C5 ERROR  Defra term: Defra-vocab rangeIncludes vs context @type disagree
  *   C6 ERROR  defraUnvtdProfile: context term has no documented vocabulary entry
+ *   C7 ERROR  a urlId const pins a codelist with no file under schemas/codelists/
  */
 
-import { realpathSync } from "node:fs";
-import { dirname, resolve as resolvePath } from "node:path";
+import { readdirSync, readFileSync, realpathSync } from "node:fs";
+import { dirname, join, resolve as resolvePath } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { ensureRemoteJson } from "./lib/vendor.js";
@@ -114,6 +115,33 @@ export function isHttpUrl(iri) {
   return !!iri && /^https?:\/\//.test(iri);
 }
 
+const CODELIST_DIR = resolvePath(REPO, "schemas/codelists");
+
+// urlId consts that name a live reference-data lookup rather than a codelist, so
+// C7 does not ask for a file of codes that cannot be enumerated. A CPH number
+// and a BCP reference are registry identifiers checked against the service that
+// issues them; they are not a short value space anyone could write down.
+const C7_EXEMPT = new Set([
+  "https://refdata.tbc.defra.gov.uk/cph_number",
+  "https://refdata.tbc.defra.gov.uk/bcp_reference"
+]);
+
+/**
+ * The `$id` of every codelist file in a directory, as a Set.
+ *
+ * @param {string} dir directory holding the codelist JSON files
+ * @returns {Set<string>} every `$id` declared there
+ */
+export function loadCodelistIds(dir) {
+  const ids = new Set();
+  for (const name of readdirSync(dir)) {
+    if (!name.endsWith(".json")) continue;
+    const { $id } = JSON.parse(readFileSync(join(dir, name), "utf8"));
+    if ($id) ids.add($id);
+  }
+  return ids;
+}
+
 // Classify a property Node's structural value-type.
 export function classify(node) {
   if (!node) return { kind: "unknown" };
@@ -135,7 +163,7 @@ export function classify(node) {
 // ---------------------------------------------------------------------------
 // Per-profile check. Pushes findings into `findings`; returns small stats.
 // ---------------------------------------------------------------------------
-export function checkProfile(profileName, profile, findings) {
+export function checkProfile(profileName, profile, findings, codelistIds) {
   const tree = walkSchema({
     profilePath: resolvePath(REPO, profile.profileSchema),
     corePath: resolvePath(REPO, profile.coreSchema)
@@ -200,6 +228,16 @@ export function checkProfile(profileName, profile, findings) {
     if (!entry || !entry.rdfsComment) {
       add("ERROR", "C6", name, r.declaredIn,
         `minted term "${name}" (${r.rawId}) has no vocabulary entry with an rdfs:comment`);
+    }
+  }
+
+  // --- C7: a pinned codelist must have a file ---------------------------
+  for (const [name, occs] of occByName) {
+    for (const occ of occs) {
+      const { kind, url } = occ.structural;
+      if (kind !== "codelist" || codelistIds.has(url) || C7_EXEMPT.has(url)) continue;
+      add("ERROR", "C7", name, occ.enclosingDef,
+        `urlId pins codelist "${url}" but no file under schemas/codelists/ declares that $id - the codes it accepts are written down nowhere`);
     }
   }
 
@@ -323,8 +361,9 @@ export async function runChecks(names) {
 
   const findings = [];
   const stats = [];
+  const codelistIds = loadCodelistIds(CODELIST_DIR);
   for (const name of names) {
-    stats.push({ name, ...checkProfile(name, profiles[name], findings) });
+    stats.push({ name, ...checkProfile(name, profiles[name], findings, codelistIds) });
   }
   return { findings: dedupe(findings), stats };
 }

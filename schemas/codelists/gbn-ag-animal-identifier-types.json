@@ -1,7 +1,7 @@
 {
   "$id": "https://codelists.tbc.defra.gov.uk/animal_identifier_types",
   "title": "GBN-AG animal identifier types",
-  "description": "The kinds of identifier recorded for an individual animal, used as the value space for typeCode on individualTradeProductInstance[].identifier[]. All codes are Defra codes. The $id is the URL the GBN-AG schema already pins identifier urlId to. This file is the working source of truth in the absence of a live Defra reference-data service; when that service goes live, this file is retired and the URL stays the same.",
+  "description": "The value space for typeCode on individualTradeProductInstance[].identifier[]: the kinds of identifier an individual animal can carry, plus the per-animal answers that share the slot because the trade product instance has no property of its own for them. Which codes are which, and why they share the slot, is in schemas/profiles/imports/gb/pims-data-mapping.md under Animal Identifier. All codes are Defra codes. The $id is the URL the GBN-AG schema already pins identifier urlId to. This file is the working source of truth in the absence of a live Defra reference-data service; when that service goes live, this file is retired and the URL stays the same.",
   "values": [
     {
       "code": "EAR_TAG",
@@ -51,22 +51,22 @@
     {
       "code": "CLASSIFICATION",
       "label": "Classification",
-      "description": "Defra code. The breed or category chosen for the animal from its commodity's own list, carried on this slot because the trade product instance has no classification property of its own."
+      "description": "Defra code. The breed or category chosen for the animal."
     },
     {
       "code": "DESCRIPTION",
       "label": "Description",
-      "description": "Defra code. Free text describing the animal, asked of commodities the mapping gives additional details."
+      "description": "Defra code. Free text describing the animal."
     },
     {
       "code": "IDENTIFICATION_DETAILS",
       "label": "Identification details",
-      "description": "Defra code. Free text identifying the animal, asked of commodities the mapping gives additional details."
+      "description": "Defra code. Free text identifying the animal."
     },
     {
       "code": "HATCHING_DATE",
       "label": "Hatching date",
-      "description": "Defra code. The animal's hatching date as YYYY-MM-DD, carried on this slot because the trade product instance has no date property of its own."
+      "description": "Defra code. The animal's hatching date, as YYYY-MM-DD."
     }
   ]
 }

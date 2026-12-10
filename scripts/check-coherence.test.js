@@ -5,7 +5,8 @@ import { spawnSync } from 'node:child_process'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { localName, eqLocal, isXsd, isHttpUrl, classify } from './check-coherence.js'
+import { localName, eqLocal, isXsd, isHttpUrl, classify, loadCodelistIds, checkProfile } from './check-coherence.js'
+import { profiles } from './data-dictionary/dictionary-main-template.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(__dirname, '..')
@@ -62,5 +63,22 @@ test('classify maps a Node to its structural value-type', () => {
   assert.deepEqual(
     classify({ type: 'array', items: { schemaDef: 'tradeProductInstance' } }),
     { kind: 'array-object', defName: 'tradeProductInstance' }
+  )
+})
+
+// --- C7: a pinned codelist must have a file --------------------------------
+test('loadCodelistIds reads the $id of every codelist file', () => {
+  const ids = loadCodelistIds(resolve(ROOT, 'schemas/codelists'))
+  assert.ok(ids.has('https://codelists.tbc.defra.gov.uk/animal_identifier_types'))
+  assert.ok(ids.has('https://refdata.tbc.defra.gov.uk/gbn-ag-document-types'))
+})
+
+test('C7 reports a urlId const whose codelist has no file', { skip: !existsSync(VOCAB_VENDORED) && 'D23B vocabulary not cached yet (first-run fetch required)' }, () => {
+  const findings = []
+  checkProfile('gbn-ag', profiles['gbn-ag'], findings, new Set())
+  const c7 = findings.filter((f) => f.check === 'C7')
+  assert.ok(
+    c7.some((f) => f.message.includes('animal_identifier_types')),
+    `expected a C7 finding for the animal identifier codelist, got: ${JSON.stringify(c7)}`
   )
 })

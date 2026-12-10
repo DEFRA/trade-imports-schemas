@@ -330,7 +330,7 @@
           "items": {
             "type": "object",
             "required": ["typeCode", "content"],
-            "description": "A per-animal identifier. `typeCode` names the kind of identifier (EAR_TAG, PASSPORT, MICROCHIP, TATTOO, LEG_RING) as a bare string; `urlId` names the codelist the typeCode is drawn from. `content` is the identifier value itself - it is not drawn from a central registry (an ear-tag is issued by the farm; a microchip number is unique to the chip).",
+            "description": "A per-animal answer about an individual animal, usually an identifier. `typeCode` names which answer it is, as a bare string; every value it can take is in the codelist `schemas/codelists/gbn-ag-animal-identifier-types.json`, which is the one home of that value space, and `urlId` names that list. `content` is the value itself - it is not drawn from a central registry (an ear-tag is issued by the farm; a microchip number is unique to the chip).",
             "properties": {
               "content":  { "type": "string" },
               "typeCode": { "type": "string" },

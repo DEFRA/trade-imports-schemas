@@ -43,8 +43,9 @@ same value, the list uses it: `INTERNAL_MARKET`, `TEMPORARY_ADMISSION` and
 **Internal market purpose.** The clause is present only when the `PURPOSE` content is
 `INTERNAL_MARKET`. TRACES has no equivalent clause, so all its codes are Defra codes.
 
-**Animal identifiers.** Exactly four types are sent: `EAR_TAG`, `PASSPORT`, `MICROCHIP`
-and `TATTOO`.
+**Animal identifiers.** As of v0.3.0, exactly four types were sent: `EAR_TAG`, `PASSPORT`,
+`MICROCHIP` and `TATTOO`. The list has grown since; the codelist
+`schemas/codelists/gbn-ag-animal-identifier-types.json` holds what is sent today.
 
 ## Meaning described in v0.3.0
 
