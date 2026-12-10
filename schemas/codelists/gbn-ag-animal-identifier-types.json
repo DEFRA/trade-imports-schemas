@@ -1,7 +1,7 @@
 {
   "$id": "https://codelists.tbc.defra.gov.uk/animal_identifier_types",
   "title": "GBN-AG animal identifier types",
-  "description": "The kinds of identifier recorded for an individual animal, used as the value space for typeCode on individualTradeProductInstance[].identifier[]. All codes are Defra codes. The $id is the URL the GBN-AG schema already pins identifier urlId to. This file is the working source of truth in the absence of a live Defra reference-data service; when that service goes live, this file is retired and the URL stays the same.",
+  "description": "The value space for typeCode on individualTradeProductInstance[].identifier[]: the kinds of identifier an individual animal can carry, plus the per-animal answers that share the slot because the trade product instance has no property of its own for them. Which codes are which, and why they share the slot, is in schemas/profiles/imports/gb/pims-data-mapping.md under Animal Identifier. All codes are Defra codes. The $id is the URL the GBN-AG schema already pins identifier urlId to. This file is the working source of truth in the absence of a live Defra reference-data service; when that service goes live, this file is retired and the URL stays the same.",
   "values": [
     {
       "code": "EAR_TAG",
@@ -22,6 +22,81 @@
       "code": "TATTOO",
       "label": "Tattoo",
       "description": "Defra code."
+    },
+    {
+      "code": "IDENTIFICATION_NUMBER",
+      "label": "Identification number",
+      "description": "Defra code."
+    },
+    {
+      "code": "FLOCK_ID",
+      "label": "Flock ID",
+      "description": "Defra code."
+    },
+    {
+      "code": "LEG_RING",
+      "label": "Leg ring or band",
+      "description": "Defra code."
+    },
+    {
+      "code": "MARK_CLIP",
+      "label": "Mark or clip",
+      "description": "Defra code."
+    },
+    {
+      "code": "UNIQUE_CODE",
+      "label": "Unique code",
+      "description": "Defra code."
+    },
+    {
+      "code": "CLASSIFICATION",
+      "label": "Classification",
+      "description": "Defra code. The breed or category chosen for the animal."
+    },
+    {
+      "code": "DESCRIPTION",
+      "label": "Description",
+      "description": "Defra code. Free text describing the animal."
+    },
+    {
+      "code": "IDENTIFICATION_DETAILS",
+      "label": "Identification details",
+      "description": "Defra code. Free text identifying the animal."
+    },
+    {
+      "code": "HATCHING_DATE",
+      "label": "Hatching date",
+      "description": "Defra code. The animal's hatching date, as YYYY-MM-DD."
+    },
+    {
+      "code": "COLLECTION_DATE",
+      "label": "Collection date",
+      "description": "Defra code. The date the eggs were collected, as YYYY-MM-DD."
+    },
+    {
+      "code": "PRODUCTION_DATE",
+      "label": "Production date",
+      "description": "Defra code. The date the eggs were produced, as YYYY-MM-DD."
+    },
+    {
+      "code": "BIRD_BREED",
+      "label": "Bird breed",
+      "description": "Defra code. The breed of the bird, as free text."
+    },
+    {
+      "code": "EGG_MARK",
+      "label": "Egg mark",
+      "description": "Defra code. The mark carried by the egg."
+    },
+    {
+      "code": "IDENTIFICATION_MARK",
+      "label": "Identification mark",
+      "description": "Defra code. The mark identifying the consignment of eggs."
+    },
+    {
+      "code": "BATCH_NUMBER",
+      "label": "Batch number",
+      "description": "Defra code. The batch the eggs belong to."
     }
   ]
 }

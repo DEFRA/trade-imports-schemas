@@ -220,7 +220,7 @@
 
     "animalIdentifier": {
       "type": "object",
-      "description": "One identifier of an individual animal. `typeCode` is from the published list https://codelists.tbc.defra.gov.uk/animal_identifier_types (schemas/codelists/gbn-ag-animal-identifier-types.json): `EAR_TAG`, `PASSPORT`, `MICROCHIP` or `TATTOO`, and `urlId` names that list. `content` is the identifier as written.",
+      "description": "One per-animal answer about an individual animal, usually an identifier. `typeCode` is from the published list https://codelists.tbc.defra.gov.uk/animal_identifier_types (schemas/codelists/gbn-ag-animal-identifier-types.json), which holds every value it can take, and `urlId` names that list. `content` is the value as written.",
       "properties": {
         "typeCode": { "type": "string" },
         "content":  { "type": "string" },
