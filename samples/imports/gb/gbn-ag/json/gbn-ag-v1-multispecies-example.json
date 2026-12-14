@@ -226,26 +226,6 @@
                     "unitCode": "H87"
                   }
                 }
-              ],
-              "additionalInformationNote": [
-                {
-                  "subjectCode": { "value": "INDIVIDUAL_IDENTIFICATION_NUMBER", "urlId": "https://traces-codelists.ec.europa.eu/ched_note_subject_code" },
-                  "content": [
-                    "mc-cat"
-                  ]
-                },
-                {
-                  "subjectCode": { "value": "INDIVIDUAL_IDENTIFICATION_NUMBER", "urlId": "https://traces-codelists.ec.europa.eu/ched_note_subject_code" },
-                  "content": [
-                    "ppt-cat"
-                  ]
-                },
-                {
-                  "subjectCode": { "value": "INDIVIDUAL_IDENTIFICATION_NUMBER", "urlId": "https://traces-codelists.ec.europa.eu/ched_note_subject_code" },
-                  "content": [
-                    "tto-cat"
-                  ]
-                }
               ]
             },
             {
@@ -327,26 +307,6 @@
                     "content": 1,
                     "unitCode": "H87"
                   }
-                }
-              ],
-              "additionalInformationNote": [
-                {
-                  "subjectCode": { "value": "INDIVIDUAL_IDENTIFICATION_NUMBER", "urlId": "https://traces-codelists.ec.europa.eu/ched_note_subject_code" },
-                  "content": [
-                    "mc-ferret"
-                  ]
-                },
-                {
-                  "subjectCode": { "value": "INDIVIDUAL_IDENTIFICATION_NUMBER", "urlId": "https://traces-codelists.ec.europa.eu/ched_note_subject_code" },
-                  "content": [
-                    "ppt-ferret"
-                  ]
-                },
-                {
-                  "subjectCode": { "value": "INDIVIDUAL_IDENTIFICATION_NUMBER", "urlId": "https://traces-codelists.ec.europa.eu/ched_note_subject_code" },
-                  "content": [
-                    "tto-ferret"
-                  ]
                 }
               ]
             }

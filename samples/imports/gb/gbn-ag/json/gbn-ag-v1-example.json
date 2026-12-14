@@ -237,20 +237,6 @@
                     "unitCode": "H87"
                   }
                 }
-              ],
-              "additionalInformationNote": [
-                {
-                  "subjectCode": { "value": "INDIVIDUAL_IDENTIFICATION_NUMBER", "urlId": "https://traces-codelists.ec.europa.eu/ched_note_subject_code" },
-                  "content": [
-                    "et1"
-                  ]
-                },
-                {
-                  "subjectCode": { "value": "INDIVIDUAL_IDENTIFICATION_NUMBER", "urlId": "https://traces-codelists.ec.europa.eu/ched_note_subject_code" },
-                  "content": [
-                    "passport1"
-                  ]
-                }
               ]
             }
           ]
