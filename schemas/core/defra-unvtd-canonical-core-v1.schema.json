@@ -256,7 +256,7 @@
       "properties": {
         "typeCode": {
           "type": "string",
-          "description": "Document type per UNTDID 1001 (e.g. 853 Veterinary certificate, 636 Health certificate, 916 Related document, 705 Bill of lading)."
+          "description": "Document name code. UNTDID 1001 (see https://service.unece.org/trade/untdid/d95a/uncl/uncl1001.htm) is the standard list these codes are drawn from: e.g. 853 Veterinary certificate, 636 Health certificate, 916 Related document, 705 Bill of lading, 720 Rail consignment note, 730 Road consignment note, 740 Air waybill. A transport document on `transportContractRelatedReferencedDocument[]` carries the 1001 code itself, with no sibling `urlId`, because 1001 is a UN/EDIFACT standard list rather than a Defra-hosted one. A document on `exchangedDocument.referenceDocument[]` carries a code from the codelist its sibling `urlId` names, which each profile pins: that list copies in the 1001 codes the profile uses and adds codes of its own for the document types 1001 has none for, so not every 1001 code above is a value there."
         },
         "urlId": {
           "type": "string",
