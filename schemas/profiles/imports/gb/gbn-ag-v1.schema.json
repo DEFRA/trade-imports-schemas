@@ -113,7 +113,7 @@
             },
             "originCountry": {
               "$ref": "#/$defs/gbnAgOriginCountry",
-              "description": "The country where the animals lived before being exported. For most live-animal imports, country of origin is set by where the animals spent the required residency period defined by the GB health certificate for the species. It's a residency-and-health fact, not a logistics one: how the animals were physically despatched (direct from the farm, via an assembly centre, via a processing plant) doesn't affect what goes here. Required, exactly one per certificate. Consignments with animals from different residence countries are always split across separate certificates, one per residence country - there is no consolidation rule that lets a single certificate carry mixed residence countries. Registered horses re-entering Great Britain are a special case: their country of origin is the country they were last consigned from, not where they originally resided. `exportCountry` is a different fact (the country the consignment was physically despatched from), which usually matches but doesn't have to. Two further facts say where within the country the animals came from, and are carried separately: the country subdivision (for example the Canary Islands, Spain) is the subdivision ('106') entry in `subordinateTradeCountrySubDivision`, with its subdivision code in `identifier` and `code.value` holding the parent country; the region of origin code from the health certificate (the disease zone) is `regionOfOriginCode`. The subdivision code comes from Defra MDM, not from ISO 3166-2, and carries no sibling `urlId` - see \"MDM-sourced value spaces\" in schemas/README.md."
+              "description": "The country where the animals lived before being exported. For most live-animal imports, country of origin is set by where the animals spent the required residency period defined by the GB health certificate for the species. It's a residency-and-health fact, not a logistics one: how the animals were physically despatched (direct from the farm, via an assembly centre, via a processing plant) doesn't affect what goes here. Required, exactly one per certificate. Consignments with animals from different residence countries are always split across separate certificates, one per residence country - there is no consolidation rule that lets a single certificate carry mixed residence countries. Registered horses re-entering Great Britain are a special case: their country of origin is the country they were last consigned from, not where they originally resided. `exportCountry` is a different fact (the country the consignment was physically despatched from), which usually matches but doesn't have to. Two further facts say where within the country the animals came from, and are carried separately: the country subdivision (for example the Canary Islands, Spain) is the subdivision ('106') entry in `subordinateTradeCountrySubDivision`, with its subdivision code in `identifier` and `code.value` holding the parent country; the region of origin code from the health certificate (the disease zone) is `regionOfOriginCode`. The subdivision code comes from Defra MDM, not from ISO 3166-2, so no sibling `urlId` qualifies it: a consumer must ignore any `urlId` sent beside it rather than resolve it - see \"MDM-sourced value spaces\" in schemas/README.md."
             },
             "exportCountry": {
               "description": "The country the consignment was exported from. Optional on GBN-AG: populate when it differs from `originCountry` (for example animals produced in one country and exported via another). For the common case where origin and export coincide, leave this empty and carry the value on `originCountry`."
@@ -189,22 +189,28 @@
       "pattern": "^Imports\\.Notification\\.GBN-AG\\.GBN-AG-[0-9]{2}-[0-9A-HJKMNP-TV-Z]{6}$",
       "description": "The event envelope's compound key for a GBN-AG notification: the fixed prefix `Imports.Notification.GBN-AG.` followed by the notification reference the payload's `exchangedDocument.identifier` carries. The prefix is pinned, so a publisher that renames it fails validation. The reference body is spelled out again here because a JSON Schema `pattern` cannot be composed from another `pattern`; `gbnAgNotificationReference` states the same body for the identifier itself."
     },
+    "gbnAgDocumentTypeListUrl": {
+      "type": "string",
+      "format": "uri",
+      "const": "https://refdata.tbc.defra.gov.uk/gbn-ag-document-types",
+      "description": "The GBN-AG document-type codelist, named by the sibling urlId of every referenced document in this profile: a static list that copies in the UNTDID 1001 codes GBN-AG uses and adds Defra codes GBN1 to GBN4 for document types UNTDID 1001 has no code for."
+    },
     "accompanyingReferencedDocument": {
       "type": "object",
-      "description": "An accompanying document. typeCode is a code from the GBN-AG document-type codelist (https://refdata.tbc.defra.gov.uk/gbn-ag-document-types), a static list that copies in the UNTDID 1001 codes GBN-AG uses and adds Defra codes GBN1 to GBN4 for document types UNTDID 1001 has no code for. The sibling urlId always names that codelist. 916 (Related document) is sent only when the notifier chooses \"Other supporting documents\"; it is never a default.",
+      "description": "An accompanying document. typeCode is a code from the GBN-AG document-type codelist, and the sibling urlId always names that codelist. 916 (Related document) is sent only when the notifier chooses \"Other supporting documents\"; it is never a default.",
       "required": ["typeCode", "urlId"],
       "properties": {
         "typeCode": { "type": "string" },
-        "urlId": { "type": "string", "format": "uri", "const": "https://refdata.tbc.defra.gov.uk/gbn-ag-document-types" }
+        "urlId": { "$ref": "#/$defs/gbnAgDocumentTypeListUrl" }
       }
     },
     "transportReferencedDocument": {
       "type": "object",
-      "description": "The transport document a movement leg travels under - the bill of lading, sea waybill, rail or road consignment note or air waybill, by mode. typeCode is a code from the GBN-AG document-type codelist (https://refdata.tbc.defra.gov.uk/gbn-ag-document-types), the same list an accompanying document's typeCode is drawn from, and the sibling urlId always names it. identifier is the document's reference number, the only part of the document the notifier gives.",
-      "required": ["typeCode", "urlId"],
+      "description": "The transport document a movement leg travels under - the bill of lading, sea waybill, rail or road consignment note or air waybill, by mode. typeCode is a code from the same GBN-AG document-type codelist an accompanying document's typeCode is drawn from, and the sibling urlId always names that codelist. typeCode follows the leg's means of transport, so a notification carrying the document reference before the means of transport has been answered sends the reference and the codelist without it.",
+      "required": ["urlId"],
       "properties": {
         "typeCode": { "type": "string" },
-        "urlId": { "type": "string", "format": "uri", "const": "https://refdata.tbc.defra.gov.uk/gbn-ag-document-types" }
+        "urlId": { "$ref": "#/$defs/gbnAgDocumentTypeListUrl" }
       }
     },
     "finalDestinationLocation": {

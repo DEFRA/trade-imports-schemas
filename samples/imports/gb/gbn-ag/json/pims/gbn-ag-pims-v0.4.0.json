@@ -121,7 +121,7 @@
           "modeCode": 1,
           "usedLogisticsTransportMeans": { "name": "MV CATTLE CARRIER" },
           "transportContractRelatedReferencedDocument": [
-            { "typeCode": "705", "identifier": "BOL-2026-CC-0042" }
+            { "typeCode": "705", "urlId": "https://refdata.tbc.defra.gov.uk/gbn-ag-document-types", "identifier": "BOL-2026-CC-0042" }
           ],
           "arrivalEvent": [
             {

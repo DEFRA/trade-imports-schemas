@@ -110,6 +110,28 @@ test('every GBN-AG event schema constrains its compound key to the shared whole-
   }
 })
 
+test("a leg's transport document is accepted without a typeCode and refused without the document-type codelist pin", () => {
+  const validate = validatorForDefinition('transportReferencedDocument')
+  const documentTypes = 'https://refdata.tbc.defra.gov.uk/gbn-ag-document-types'
+
+  assert.equal(validate({ typeCode: '730', urlId: documentTypes, identifier: 'CMR-2026-884721' }), true)
+  assert.equal(
+    validate({ urlId: documentTypes, identifier: 'CMR-2026-884721' }),
+    true,
+    'typeCode follows the means of transport, so a document reference answered before it carries no typeCode'
+  )
+  assert.equal(
+    validate({ typeCode: '730', identifier: 'CMR-2026-884721' }),
+    false,
+    'the codelist the typeCode is drawn from is always named'
+  )
+  assert.equal(
+    validate({ typeCode: '730', urlId: 'https://traces-codelists.ec.europa.eu/ched_document_type', identifier: 'CMR-2026-884721' }),
+    false,
+    'only the GBN-AG document-type codelist is named'
+  )
+})
+
 test('the profile declares a semver contract version and every GBN-AG event schema repeats it', () => {
   const declared = readJson(PROFILE).version
   assert.match(declared, /^\d+\.\d+\.\d+$/)
