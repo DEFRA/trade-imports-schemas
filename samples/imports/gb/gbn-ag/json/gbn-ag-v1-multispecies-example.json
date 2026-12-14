@@ -126,6 +126,7 @@
           "transportContractRelatedReferencedDocument": [
             {
               "typeCode": "730",
+              "urlId": "https://refdata.tbc.defra.gov.uk/gbn-ag-document-types",
               "identifier": "CMR-FR-2026-0017"
             }
           ],
@@ -151,6 +152,7 @@
           "transportContractRelatedReferencedDocument": [
             {
               "typeCode": "705",
+              "urlId": "https://refdata.tbc.defra.gov.uk/gbn-ag-document-types",
               "identifier": "BOL-2026-AT-9123"
             }
           ],

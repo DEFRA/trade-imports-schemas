@@ -175,6 +175,7 @@
             "transportContractRelatedReferencedDocument": [
               {
                 "typeCode": "705",
+                "urlId": "https://refdata.tbc.defra.gov.uk/gbn-ag-document-types",
                 "identifier": "doc-ref-BOL"
               }
             ],

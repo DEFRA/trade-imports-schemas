@@ -128,7 +128,15 @@
               "description": "The UK port (or point) of entry the consignment arrives at, sourced from the MDM Countries API restricted to ports handling arrivals from EU and EFTA countries within scope of the GBN-AG journey under EU-Reset. `identifier` carries the port reference (typically a UN/LOCODE like `GBHUL`); `name` carries the human-readable port name. This slot is the structural anchor for identifying the UK arrival event: the `arrivalEvent` whose `occurrenceLogisticsLocation.identifier` matches this slot's `identifier` is the leg arriving at the UK port. Distinct from any inspection point under `applicableCrossBorderRegulatoryProcedure`, which is a separate regulatory concept."
             },
             "mainCarriageLogisticsTransportMovement": {
-              "description": "The transport legs that move the consignment to the UK port of entry. Producers may populate any number of legs. The consumer rule for finding the UK port arrival is to match `arrivalEvent.occurrenceLogisticsLocation.identifier` against `unloadingBaseportLocation.identifier`. On the UK-arrival leg, `identifier` with its `urlId` register carries the V4 Transport identification value. Intra-EU upstream legs are modelled here; post-port onward legs are not. The Reason for Import clause distinguishes transit from internal-market cases."
+              "description": "The transport legs that move the consignment to the UK port of entry. Producers may populate any number of legs. The consumer rule for finding the UK port arrival is to match `arrivalEvent.occurrenceLogisticsLocation.identifier` against `unloadingBaseportLocation.identifier`. On the UK-arrival leg, `identifier` with its `urlId` register carries the V4 Transport identification value. Intra-EU upstream legs are modelled here; post-port onward legs are not. The Reason for Import clause distinguishes transit from internal-market cases.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "transportContractRelatedReferencedDocument": {
+                    "items": { "$ref": "#/$defs/transportReferencedDocument" }
+                  }
+                }
+              }
             },
             "importer": {
               "$ref": "defra-unvtd-canonical-core-v1.schema.json#/$defs/TradeParty",
@@ -184,6 +192,15 @@
     "accompanyingReferencedDocument": {
       "type": "object",
       "description": "An accompanying document. typeCode is a code from the GBN-AG document-type codelist (https://refdata.tbc.defra.gov.uk/gbn-ag-document-types), a static list that copies in the UNTDID 1001 codes GBN-AG uses and adds Defra codes GBN1 to GBN4 for document types UNTDID 1001 has no code for. The sibling urlId always names that codelist. 916 (Related document) is sent only when the notifier chooses \"Other supporting documents\"; it is never a default.",
+      "required": ["typeCode", "urlId"],
+      "properties": {
+        "typeCode": { "type": "string" },
+        "urlId": { "type": "string", "format": "uri", "const": "https://refdata.tbc.defra.gov.uk/gbn-ag-document-types" }
+      }
+    },
+    "transportReferencedDocument": {
+      "type": "object",
+      "description": "The transport document a movement leg travels under - the bill of lading, sea waybill, rail or road consignment note or air waybill, by mode. typeCode is a code from the GBN-AG document-type codelist (https://refdata.tbc.defra.gov.uk/gbn-ag-document-types), the same list an accompanying document's typeCode is drawn from, and the sibling urlId always names it. identifier is the document's reference number, the only part of the document the notifier gives.",
       "required": ["typeCode", "urlId"],
       "properties": {
         "typeCode": { "type": "string" },
