@@ -89,7 +89,7 @@ A name UN/CEFACT models as an attribute of a data type rather than as a property
 
 A coded value usually carries a sibling `urlId` naming the list it is drawn from. A value Defra MDM serves is the exception: it names MDM in the schema description and carries no `urlId`, and no file under `codelists/` holds its codes.
 
-MDM is Defra's internal master-data system, reached through `trade-imports-reference-data`. Its `/commodities` endpoint is a paged search rather than an enumerable register, it is not published, and its registers are large and owned elsewhere. A URL pinned at it would not dereference, and a file copying its codes in would be a snapshot that goes stale — the same reason `UNCL3227` `functionTypeCode` is held as an open string rather than an enum.
+MDM is Defra's internal master-data system, reached through `trade-imports-reference-data`. Its `/commodities` endpoint is a paged search rather than an enumerable register, nothing publishes its registers for a consumer to fetch, and those registers are large and owned elsewhere. A URL pinned at it would not dereference, and a file copying its codes in would be a snapshot that goes stale — the same reason `UNCL3227` `functionTypeCode` is held as an open string rather than an enum.
 
 Three value spaces take this rule: the country subdivision code on `subordinateTradeCountrySubDivision.identifier`, the `CN` commodity code on `applicableClassification[].classCode.value`, and the commodity-form `typeCode` on a GBN-AG trade line.
 
