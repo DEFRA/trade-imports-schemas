@@ -3,7 +3,7 @@
   "eventId": "a1b2c3d4-e5f6-7890-abcd-ef1234567000",
   "aggregateType": "Notification",
   "subType": "GBN-AG",
-  "aggregateId": "Imports.Notification.GBN-AG.GBN-AG-26-0000001",
+  "aggregateId": "Imports.Notification.GBN-AG.GBN-AG-26-7K3F9Q",
   "aggregateVersion": 1,
   "eventType": "uk.gov.defra.imports.notification.NotificationCreated",
   "timestamp": "2026-05-15T09:30:00.000Z",
@@ -11,7 +11,7 @@
     "$model": "defra/certificate-internal/1",
     "$type": "gbn-ag",
     "exchangedDocument": {
-      "identifier": "GBN-AG-26-0000001-8",
+      "identifier": "GBN-AG-26-7K3F9Q",
       "traderAssignedId": "Imports456_GB",
       "notificationStatusCode": "DRAFT",
       "issueDateTime": "2026-05-15T09:30:00.000Z"
@@ -29,9 +29,7 @@
                     "systemId": "CN",
                     "classCode": { "value": "01012100", "urlId": "https://traces-codelists.ec.europa.eu/cn" }
                   }
-                ],
-                "typeCode": "LIVE_ANIMAL",
-                "urlId": "https://refdata.tbc.defra.gov.uk/species_type"
+                ]
               }
             ]
           }
@@ -41,6 +39,26 @@
   "metadata": {
     "correlationId": "cid-20260515-093000",
     "schemaVersion": "1.0.0",
-    "schemaUri": "https://github.com/DEFRA/trade-imports-schemas/blob/main/schemas/profiles/imports/gb/events/gbn-ag-event-notification-created-v1.schema.json"
-  }
+    "schemaUri": "https://raw.githubusercontent.com/DEFRA/trade-imports-schemas/release-gbn-ag-20261214-01/schemas/profiles/imports/gb/events/gbn-ag-event-notification-created-v1.schema.json"
+  },
+  "actor": {
+    "id": "user-123",
+    "source": "defra-id",
+    "userType": "INTERNAL",
+    "displayName": "Test User",
+    "organisationId": "org-456"
+  },
+  "statusChanges": [
+    {
+      "status": "DRAFT",
+      "dateChanged": "2026-05-15T09:30:00.000Z",
+      "actor": {
+        "id": "user-123",
+        "source": "defra-id",
+        "userType": "INTERNAL",
+        "displayName": "Test User",
+        "organisationId": "org-456"
+      }
+    }
+  ]
 }

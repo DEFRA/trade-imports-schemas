@@ -3,12 +3,14 @@
   "$id": "gbn-ag-event-notification-submission-deleted-v1.schema.json",
   "title": "GBN-AG NotificationSubmissionDeleted event (v1)",
   "description": "Event emitted when a submitted GBN-AG notification is deleted (SUBMITTED -> DELETED, or AMEND -> DELETED). The data payload is the full notification snapshot at the point of deletion, with `notificationStatusCode = DELETED`. `versionId` carries forward from the prior state.",
+  "version": "1.0.0",
 
   "allOf": [
     { "$ref": "profiles/imports/messaging/event-envelope-v1.schema.json" },
     {
       "type": "object",
       "properties": {
+        "aggregateId":   { "$ref": "gbn-ag-v1.schema.json#/$defs/gbnAgNotificationAggregateId" },
         "aggregateType": { "const": "Notification" },
         "subType":       { "const": "GBN-AG" },
         "eventType":     { "const": "uk.gov.defra.imports.notification.NotificationSubmissionDeleted" },
@@ -23,8 +25,7 @@
                   "type": "object",
                   "required": ["notificationStatusCode", "versionId"],
                   "properties": {
-                    "notificationStatusCode": { "const": "DELETED" },
-                    "versionId":              { "type": "integer", "minimum": 1 }
+                    "notificationStatusCode": { "const": "DELETED" }
                   }
                 }
               }

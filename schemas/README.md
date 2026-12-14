@@ -23,6 +23,8 @@ schemas/
   contexts/
     defra-unvtd-core-v1.context.jsonld
     defra-unvtd-docom-followup-v1.context.jsonld         # DOCOM Part III terms, layered on core
+    defra-unvtd-gbn-ag-v1.context.jsonld                 # GBN-AG-only terms, layered on core
+    defra-unvtd-profile-vocabulary.jsonld                # rdf:Property entries documenting every minted Defra term
 
   profiles/
     imports/
@@ -81,6 +83,20 @@ The canonical UN/CEFACT D23B vocabulary publishes the shorter forms at `https://
 
 When adding a new property or class to a core or profile schema, check the canonical D23B context (`build/vendor/uncefact/unece-context-D23B.jsonld`) for the equivalent IRI. If the BSP-qualified form is absent there, add a binding in the core context entry mapping it to the canonical short form. Some terms (e.g. `LogisticsLocation`, `occurrenceLogisticsLocation`) are canonical with the `Logistics` qualifier and need no bridge.
 
+A name UN/CEFACT models as an attribute of a data type rather than as a property has no IRI to bridge to, and none is minted for it. `unitCode` is the one such name in these schemas: `{ "content": 5, "unitCode": "H87" }` is one measurement, not two facts. `scripts/check-coherence.js` exempts it by name.
+
+## Placeholder hosts
+
+Three hosts in these schemas, contexts and codelists do not resolve yet, and are placeholders for services that are not live:
+
+- `https://refdata.tbc.defra.gov.uk/...` — the Defra reference-data service. Until it is live, the lists it will serve are the files under `schemas/codelists/`, each declaring its eventual URL as its `$id`. The URL does not change when the service goes live.
+- `https://codelists.tbc.defra.gov.uk/...` — the same arrangement for the codelists served under that host.
+- `https://defra.gov.uk/trade/unvtd/profile#` — the `defraUnvtdProfile` namespace every minted Defra term expands under. Its terms are documented in `contexts/defra-unvtd-profile-vocabulary.jsonld` rather than published at the namespace.
+
+Every other absolute URL in these schemas, contexts, codelists and samples resolves: the UN/CEFACT vocabulary and D23B context at `vocabulary.uncefact.org`, the UN/CEFACT LOCODE and UNTDID registers at `service.unece.org` (a `urlId` in the GBN-AG samples pins the LOCODE register), the JSON Schema meta-schemas, the TRACES codelists at `traces-codelists.ec.europa.eu`, and this repository's own raw URLs at a release tag. The UN/CEFACT BuyShipPay meta-library at `raw.githubusercontent.com/uncefact` resolves too, and is named by the validator scripts rather than by any artefact.
+
+One value in the samples resolves nowhere and is not a placeholder for a service: the source certificate's `uri` in the INTRA and CHED samples is `http://DESKTOP-19:7001/tracesnt/certificate/...`, a TRACES test machine carried over with the sample data. The GBN-AG samples carry no such value.
+
 ## Samples
 
 Primary sample locations:
@@ -90,6 +106,18 @@ Primary sample locations:
 - `samples/imports/eu/docom/json/DOCOM.ES.2026.0000001.json` (certificate; optional inline `followUp`) and `-followup.json` (standalone Part III payload)
 - `samples/imports/gb/gbn-ag/json/gbn-ag-v1-example.json`
 - `samples/reference-data/node-detail/json/unvtd-reference-data-node-detail.json`
+
+## Releases and the tag a sample names
+
+A release is one immutable git tag over the whole repository, named after the contract whose `version` changed: `release-<contract>-YYYYMMDD-NN`, for example `release-gbn-ag-20261111-01`. Each contract has its own tag — the GBN-AG profile with its event schemas and context is `gbn-ag`, the shared envelope is `envelope`, and each PIMS schema is its own.
+
+Three rules follow, and `npm run validate-samples` enforces the first two over the GBN-AG samples:
+
+- A GBN-AG sample's `metadata.schemaUri` is the `raw.githubusercontent.com` URL, at a release tag, of the schema its `$schema` names. A `github.com/.../blob` URL and a branch ref such as `main` are both refused.
+- A GBN-AG sample's `metadata.schemaVersion` is the `version` keyword the schema it names declares. The profile declares that version and each of its event schemas repeats it.
+- A fully qualified URL from a GBN-AG artefact to a file in this repository is a raw URL at a release tag, never at a branch. The payload examples' own `@context` is one. The GBN-AG PIMS samples and the CHED, DOCOM and INTRA event samples still name `github.com/.../blob/main`; each takes this rule at its own contract's release.
+
+A sample names its tag before that tag exists: the tag can only be created once the commit carrying these samples is on `main`. Nothing fetches the URL — `scripts/lib/context-chain.js` resolves a raw URL for this repository against the working tree — so a forward reference is checkable offline and becomes true the moment the tag is pushed.
 
 ## Migration note
 

@@ -52,6 +52,57 @@
       "entryCustomsOfficeSpecifiedLogisticsLocation": {
         "@id": "unece:entryCustomsOfficeSpecifiedLocation",
         "@type": "@id"
+      },
+      "applicableCrossBorderRegulatoryProcedure": {
+        "@id": "unece:applicableRegulatoryProcedure",
+        "@type": "@id"
+      },
+      "includedTradeLineItem": {
+        "@id": "unece:includedSupplyChainTradeLineItem",
+        "@type": "@id"
+      },
+      "physicalReferencedLogisticsPackage": {
+        "@id": "unece:physicalPackage",
+        "@type": "@id"
+      },
+      "subordinateTradeCountrySubDivision": {
+        "@id": "unece:subordinateCountrySubDivision",
+        "@type": "@id"
+      },
+      "transitTradeCountry": {
+        "@id": "unece:transitCountry",
+        "@type": "@id"
+      },
+      "transportContractRelatedReferencedDocument": {
+        "@id": "unece:transportContractRelatedDocument",
+        "@type": "@id"
+      },
+      "emailURIUniversalCommunication": {
+        "@id": "unece:emailURICommunication"
+      },
+      "telephoneUniversalCommunication": {
+        "@id": "unece:telephoneCommunication"
+      },
+      "code": {
+        "@id": "unece:countryId"
+      },
+      "subjectCode": {
+        "@id": "unece:noteSubjectCode"
+      },
+      "modeCode": {
+        "@id": "unece:transportModeCode"
+      },
+      "urlId": {
+        "@id": "unece:uRLId"
+      },
+      "uri": {
+        "@id": "unece:uRIId"
+      },
+      "filename": {
+        "@id": "unece:fileName"
+      },
+      "mimeCode": {
+        "@id": "unece:mIMECode"
       }
     }
   ]

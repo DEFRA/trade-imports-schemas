@@ -3,7 +3,7 @@
   "eventId": "d4e5f6a7-b8c9-0123-4567-defabc012345",
   "aggregateType": "Notification",
   "subType": "GBN-AG",
-  "aggregateId": "Imports.Notification.GBN-AG.GBN-AG-26-0000002",
+  "aggregateId": "Imports.Notification.GBN-AG.GBN-AG-26-4T8XB2",
   "aggregateVersion": 2,
   "eventType": "uk.gov.defra.imports.notification.NotificationDeleted",
   "timestamp": "2026-05-18T16:00:00.000Z",
@@ -11,13 +11,44 @@
     "$model": "defra/certificate-internal/1",
     "$type": "gbn-ag",
     "exchangedDocument": {
-      "identifier": "GBN-AG-26-0000002-5",
+      "identifier": "GBN-AG-26-4T8XB2",
       "notificationStatusCode": "DELETED"
     }
   },
   "metadata": {
     "correlationId": "cid-20260518-160000",
     "schemaVersion": "1.0.0",
-    "schemaUri": "https://github.com/DEFRA/trade-imports-schemas/blob/main/schemas/profiles/imports/gb/events/gbn-ag-event-notification-deleted-v1.schema.json"
-  }
+    "schemaUri": "https://raw.githubusercontent.com/DEFRA/trade-imports-schemas/release-gbn-ag-20261214-01/schemas/profiles/imports/gb/events/gbn-ag-event-notification-deleted-v1.schema.json"
+  },
+  "actor": {
+    "id": "user-123",
+    "source": "defra-id",
+    "userType": "INTERNAL",
+    "displayName": "Test User",
+    "organisationId": "org-456"
+  },
+  "statusChanges": [
+    {
+      "status": "DRAFT",
+      "dateChanged": "2026-05-18T15:45:00.000Z",
+      "actor": {
+        "id": "user-123",
+        "source": "defra-id",
+        "userType": "INTERNAL",
+        "displayName": "Test User",
+        "organisationId": "org-456"
+      }
+    },
+    {
+      "status": "DELETED",
+      "dateChanged": "2026-05-18T16:00:00.000Z",
+      "actor": {
+        "id": "user-123",
+        "source": "defra-id",
+        "userType": "INTERNAL",
+        "displayName": "Test User",
+        "organisationId": "org-456"
+      }
+    }
+  ]
 }

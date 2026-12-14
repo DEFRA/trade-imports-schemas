@@ -3,12 +3,15 @@
  * Validate all JSON samples in /samples:
  *  - against their declared $schema
  *  - with basic JSON-LD context checks against UNECE D23B context usage
+ *  - for GBN-AG samples that carry release identifiers, that metadata.schemaUri
+ *    and metadata.schemaVersion name the schema and version they should
  */
 
 import Ajv from 'ajv'
 import Ajv2020 from 'ajv/dist/2020.js'
 import addFormats from 'ajv-formats'
 import { readFile, readdir } from 'fs/promises'
+import { realpathSync } from 'fs'
 import { join, dirname, relative, resolve } from 'path'
 import { fileURLToPath } from 'url'
 
@@ -28,6 +31,14 @@ const BSP_BASICCOMPONENTS_LEGACY_URL =
 const VENDOR_DIR = join(ROOT, 'build/vendor/uncefact')
 const BSP_VENDOR_PATH = join(VENDOR_DIR, 'UNECE-BasicComponents.json')
 const CONTEXT_VENDOR_PATH = join(VENDOR_DIR, 'unece-context-D23B.jsonld')
+
+const REPO_RAW_BASE = 'https://raw.githubusercontent.com/DEFRA/trade-imports-schemas'
+const RELEASE_SCHEMA_URI =
+  /^https:\/\/raw\.githubusercontent\.com\/DEFRA\/trade-imports-schemas\/(release-[a-z][a-z0-9-]*-\d{8}-\d{2})\/(.+)$/
+const GBN_AG_SAMPLE_PREFIXES = [
+  'samples/imports/gb/gbn-ag/json/events/',
+  'samples/imports/gb/gbn-ag/json/gbn-ag-'
+]
 
 function toPosix(p) {
   return p.split('\\').join('/')
@@ -85,6 +96,38 @@ function registerSchemaAliases(ajv, schema, schemaAbsPath) {
   safeAddSchema(ajv, schema, relFromRoot)
   safeAddSchema(ajv, schema, relFromSchemas)
   safeAddSchema(ajv, schema, schema.$id)
+}
+
+// One message per wrong release identifier, so one run reports them all.
+export function releaseIdentifierProblems(sample, samplePathFromRoot, schemaEntry) {
+  const problems = []
+  const report = (field, found, expected) => problems.push(
+    `${samplePathFromRoot}: ${field} is ${JSON.stringify(found)}, expected ${expected}`
+  )
+
+  const schemaPath = toPosix(relative(ROOT, schemaEntry.path))
+  const { schemaUri, schemaVersion } = sample.metadata
+
+  const uriMatch = RELEASE_SCHEMA_URI.exec(schemaUri)
+  const ref = uriMatch?.[1]
+  if (!uriMatch || uriMatch[2] !== schemaPath) {
+    report(
+      'metadata.schemaUri',
+      schemaUri,
+      `${REPO_RAW_BASE}/${ref ?? '<release-<contract>-YYYYMMDD-NN>'}/${schemaPath} (the raw URL, at a release tag, of the schema named by $schema)`
+    )
+  }
+
+  const declaredVersion = schemaEntry.schema.version
+  if (declaredVersion === undefined) {
+    problems.push(
+      `${samplePathFromRoot}: metadata.schemaVersion is ${JSON.stringify(schemaVersion)}, but ${schemaPath} has no "version" keyword to compare it with. Add "version" to the schema.`
+    )
+  } else if (schemaVersion !== declaredVersion) {
+    report('metadata.schemaVersion', schemaVersion, `${JSON.stringify(declaredVersion)} (the "version" keyword of ${schemaPath})`)
+  }
+
+  return problems
 }
 
 async function main() {
@@ -194,6 +237,13 @@ async function main() {
         }
       }
 
+      if (sample.metadata && GBN_AG_SAMPLE_PREFIXES.some(prefix => relSample.startsWith(prefix))) {
+        const problems = releaseIdentifierProblems(sample, relSample, schemaEntry)
+        if (problems.length > 0) {
+          throw new Error(problems.join('\n    '))
+        }
+      }
+
       console.log('ok')
     } catch (err) {
       console.log('FAIL')
@@ -211,7 +261,11 @@ async function main() {
   process.exit(1)
 }
 
-main().catch(err => {
-  console.error('Unexpected error:', err.message)
-  process.exit(1)
-})
+// Run only when executed directly, not when imported by the test.
+const invokedDirectly = process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)
+if (invokedDirectly) {
+  main().catch(err => {
+    console.error('Unexpected error:', err.message)
+    process.exit(1)
+  })
+}

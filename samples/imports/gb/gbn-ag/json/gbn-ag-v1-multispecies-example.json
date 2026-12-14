@@ -1,27 +1,27 @@
 {
   "$model": "defra/certificate-internal/1",
   "$schema": "gbn-ag-v1.schema.json",
-  "@context": "../../../../../schemas/contexts/defra-unvtd-gbn-ag-v1.context.jsonld",
+  "@context": "https://raw.githubusercontent.com/DEFRA/trade-imports-schemas/release-gbn-ag-20261214-01/schemas/contexts/defra-unvtd-gbn-ag-v1.context.jsonld",
   "$type": "gbn-ag",
   "exchangedDocument": {
-    "identifier": "GBN-AG-26-1481364-X",
+    "identifier": "GBN-AG-26-2QD7FN",
     "traderAssignedId": "Pets789_GB",
     "firstSignatoryAuthentication": {
       "includedClause": [
         {
           "identifier": "PURPOSE",
           "content": "INTERNAL_MARKET",
-          "urlId": "https://traces-codelists.ec.europa.eu/ched_consignment_clause"
+          "urlId": "https://refdata.tbc.defra.gov.uk/gbn-ag-purposes"
         },
         {
           "identifier": "INTERNAL_MARKET_PURPOSE",
-          "content": "TRANSFER_OF_OWNERSHIP",
-          "urlId": "https://traces-codelists.ec.europa.eu/ched_consignment_clause"
+          "content": "TRANSFER_OF_OWNERSHIP_SALE_GIFT",
+          "urlId": "https://refdata.tbc.defra.gov.uk/gbn-ag-internal-market-purposes"
         },
         {
           "identifier": "GOODS_CERTIFIED_AS",
-          "content": "PETS",
-          "urlId": "https://traces-codelists.ec.europa.eu/ched_consignment_clause"
+          "content": "FURTHER_KEEPING",
+          "urlId": "https://refdata.tbc.defra.gov.uk/gbn-ag-goods-certified-as"
         }
       ]
     },
@@ -197,8 +197,6 @@
                   "classCode": { "value": "01061900", "urlId": "https://traces-codelists.ec.europa.eu/cn" }
                 }
               ],
-              "typeCode": "LIVE_ANIMAL",
-              "urlId": "https://refdata.tbc.defra.gov.uk/species_type",
               "description": ["Other live mammals"],
               "scientificName": "Felis catus",
               "commonName": "Cat",
@@ -257,8 +255,6 @@
                   "classCode": { "value": "01012910", "urlId": "https://traces-codelists.ec.europa.eu/cn" }
                 }
               ],
-              "typeCode": "LIVE_ANIMAL",
-              "urlId": "https://refdata.tbc.defra.gov.uk/species_type",
               "description": ["Live horses"],
               "scientificName": "Equus caballus",
               "commonName": "Horse",
@@ -298,8 +294,6 @@
                   "classCode": { "value": "01061900", "urlId": "https://traces-codelists.ec.europa.eu/cn" }
                 }
               ],
-              "typeCode": "LIVE_ANIMAL",
-              "urlId": "https://refdata.tbc.defra.gov.uk/species_type",
               "description": ["Other live mammals"],
               "scientificName": "Mustela furo",
               "commonName": "Ferret",

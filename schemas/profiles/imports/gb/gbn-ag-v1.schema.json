@@ -3,7 +3,8 @@
   "$id": "gbn-ag-v1.schema.json",
   "title": "GBN-AG - GB Notification for Animals and Germinals (v1)",
   "description": "Defra import pre-notification schema for live animals and germinals. Derives from the canonical Defra UNVTD core (CertificatePayload)",
-  "version": "0.0.1",
+  "version": "1.0.0",
+  "x-context": "../../../contexts/defra-unvtd-gbn-ag-v1.context.jsonld",
 
   "allOf": [
     {
@@ -22,10 +23,7 @@
           "required": ["identifier", "firstSignatoryAuthentication"],
           "properties": {
             "issuer": false,
-            "identifier": {
-              "type": "string",
-              "description": "The final agreed format is `GBN-AG-26-7K8M2P`. `GBN` is Great Britain Notification, `AG` is Animals and Germinals, `26` is the two-digit year of allocation, and `7K8M2P` is a six-character Crockford base32 non-guessable body. The scheme is reusable for other GB import journeys (for example `GBN-P-26-XXXXXX` for Products of Animal Origin, `GBN-PP-26-XXXXXX` for Plants)."
-            },
+            "identifier": { "$ref": "#/$defs/gbnAgNotificationReference" },
             "documentTypeCode": {
               "type": "string",
               "description": "UNTDID 1001 code. GBN-AG leaves this optional and unset today because a UK pre-notification code has not yet been decided. INTRA and CHED carry codes 666/856 and 636 respectively."
@@ -49,7 +47,7 @@
             },
             "firstSignatoryAuthentication": {
               "type": "object",
-              "description": "Beyond the primary signature, this hosts the consignment's coded declaration clauses on `includedClause[]`: the reason for import (`identifier` `PURPOSE`) and what the animals are certified for (`identifier` `GOODS_CERTIFIED_AS`), each carrying its value in `content` with the sibling `urlId` naming the `ched_consignment_clause` codelist. GBN-AG requires both clauses to be present. When the `PURPOSE` clause `content` is `INTERNAL_MARKET`, the payload must also include a clause with `identifier` `INTERNAL_MARKET_PURPOSE` declaring the fine-grained agricultural intent (slaughter / breeding / fattening / production / transfer of ownership), drawn from the same codelist.",
+              "description": "Beyond the primary signature, this hosts the consignment's coded declaration clauses on `includedClause[]`: the reason for import (`identifier` `PURPOSE`, drawn from https://refdata.tbc.defra.gov.uk/gbn-ag-purposes) and what the animals are certified for (`identifier` `GOODS_CERTIFIED_AS`, drawn from https://refdata.tbc.defra.gov.uk/gbn-ag-goods-certified-as), each carrying its value in `content` with the sibling `urlId` naming the list that value came from. GBN-AG requires both clauses to be present. When the `PURPOSE` clause `content` is `INTERNAL_MARKET`, the payload must also include a clause with `identifier` `INTERNAL_MARKET_PURPOSE` declaring the fine-grained agricultural intent (slaughter / breeding / fattening / production / transfer of ownership), drawn from https://refdata.tbc.defra.gov.uk/gbn-ag-internal-market-purposes. The three lists are in `schemas/codelists/`, and each reuses the TRACES `ched_consignment_clause` code where TRACES has one for the same value.",
               "required": ["includedClause"],
               "properties": {
                 "includedClause": {
@@ -62,7 +60,7 @@
                         "properties": { "identifier": { "const": "PURPOSE" } },
                         "required": ["identifier"]
                       },
-                      "description": "Must contain a clause declaring the Reason for Import (identifier='PURPOSE'; urlId points at the ched_consignment_clause codelist)."
+                      "description": "Must contain a clause declaring the Reason for Import (identifier='PURPOSE'; urlId points at https://refdata.tbc.defra.gov.uk/gbn-ag-purposes)."
                     },
                     {
                       "contains": {
@@ -70,7 +68,7 @@
                         "properties": { "identifier": { "const": "GOODS_CERTIFIED_AS" } },
                         "required": ["identifier"]
                       },
-                      "description": "Must contain a clause declaring the Animals Certified For category (identifier='GOODS_CERTIFIED_AS'; urlId points at the ched_consignment_clause codelist)."
+                      "description": "Must contain a clause declaring the Animals Certified For category (identifier='GOODS_CERTIFIED_AS'; urlId points at https://refdata.tbc.defra.gov.uk/gbn-ag-goods-certified-as)."
                     }
                   ]
                 }
@@ -173,6 +171,16 @@
   ],
 
   "$defs": {
+    "gbnAgNotificationReference": {
+      "type": "string",
+      "pattern": "^GBN-AG-[0-9]{2}-[0-9A-HJKMNP-TV-Z]{6}$",
+      "description": "The notification reference, for example `GBN-AG-26-7K8M2P`. `GBN` is Great Britain Notification, `AG` is Animals and Germinals, `26` is the two-digit year of allocation, and `7K8M2P` is a six-character Crockford base32 non-guessable body - the 32 characters `0`-`9` and `A`-`Z` without the look-alikes `I`, `L`, `O` and `U`. The scheme is reusable for other GB import journeys (for example `GBN-P-26-XXXXXX` for Products of Animal Origin, `GBN-PP-26-XXXXXX` for Plants)."
+    },
+    "gbnAgNotificationAggregateId": {
+      "type": "string",
+      "pattern": "^Imports\\.Notification\\.GBN-AG\\.GBN-AG-[0-9]{2}-[0-9A-HJKMNP-TV-Z]{6}$",
+      "description": "The event envelope's compound key for a GBN-AG notification: the fixed prefix `Imports.Notification.GBN-AG.` followed by the notification reference the payload's `exchangedDocument.identifier` carries. The prefix is pinned, so a publisher that renames it fails validation. The reference body is spelled out again here because a JSON Schema `pattern` cannot be composed from another `pattern`; `gbnAgNotificationReference` states the same body for the identifier itself."
+    },
     "accompanyingReferencedDocument": {
       "type": "object",
       "description": "An accompanying document. typeCode is a code from the GBN-AG document-type codelist (https://refdata.tbc.defra.gov.uk/gbn-ag-document-types), a static list that copies in the UNTDID 1001 codes GBN-AG uses and adds Defra codes GBN1 to GBN4 for document types UNTDID 1001 has no code for. The sibling urlId always names that codelist. 916 (Related document) is sent only when the notifier chooses \"Other supporting documents\"; it is never a default.",

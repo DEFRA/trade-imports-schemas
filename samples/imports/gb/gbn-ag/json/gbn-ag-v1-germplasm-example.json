@@ -1,27 +1,27 @@
 {
   "$model": "defra/certificate-internal/1",
   "$schema": "gbn-ag-v1.schema.json",
-  "@context": "../../../../../schemas/contexts/defra-unvtd-gbn-ag-v1.context.jsonld",
+  "@context": "https://raw.githubusercontent.com/DEFRA/trade-imports-schemas/release-gbn-ag-20261214-01/schemas/contexts/defra-unvtd-gbn-ag-v1.context.jsonld",
   "$type": "gbn-ag",
   "exchangedDocument": {
-    "identifier": "GBN-AG-26-0000003-1",
+    "identifier": "GBN-AG-26-9HVM5R",
     "traderAssignedId": "Imports789_GB",
     "firstSignatoryAuthentication": {
       "includedClause": [
         {
           "identifier": "PURPOSE",
           "content": "INTERNAL_MARKET",
-          "urlId": "https://traces-codelists.ec.europa.eu/ched_consignment_clause"
+          "urlId": "https://refdata.tbc.defra.gov.uk/gbn-ag-purposes"
         },
         {
           "identifier": "INTERNAL_MARKET_PURPOSE",
           "content": "BREEDING",
-          "urlId": "https://traces-codelists.ec.europa.eu/ched_consignment_clause"
+          "urlId": "https://refdata.tbc.defra.gov.uk/gbn-ag-internal-market-purposes"
         },
         {
           "identifier": "GOODS_CERTIFIED_AS",
-          "content": "BREEDING_AND_PRODUCTION",
-          "urlId": "https://traces-codelists.ec.europa.eu/ched_consignment_clause"
+          "content": "GERMINAL_PRODUCTS",
+          "urlId": "https://refdata.tbc.defra.gov.uk/gbn-ag-goods-certified-as"
         }
       ]
     },
