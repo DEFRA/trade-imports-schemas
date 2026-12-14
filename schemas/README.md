@@ -87,11 +87,13 @@ A name UN/CEFACT models as an attribute of a data type rather than as a property
 
 ## MDM-sourced value spaces
 
-A coded value usually carries a sibling `urlId` naming the list it is drawn from. A value Defra MDM serves is the exception: it names MDM in the schema description and carries no `urlId`, and no file under `codelists/` holds its codes.
+A coded value usually carries a sibling `urlId` naming the list it is drawn from. A value Defra MDM serves is the exception: it names MDM in the schema description, no file under `codelists/` holds its codes, and no `urlId` qualifies it — a `urlId` sent beside one is not part of the contract, and a consumer must ignore it rather than resolve it.
 
 MDM is Defra's internal master-data system, reached through `trade-imports-reference-data`. Its `/commodities` endpoint is a paged search rather than an enumerable register, nothing publishes its registers for a consumer to fetch, and those registers are large and owned elsewhere. A URL pinned at it would not dereference, and a file copying its codes in would be a snapshot that goes stale — the same reason `UNCL3227` `functionTypeCode` is held as an open string rather than an enum.
 
 Three value spaces take this rule: the country subdivision code on `subordinateTradeCountrySubDivision.identifier`, the `CN` commodity code on `applicableClassification[].classCode.value`, and the commodity-form `typeCode` on a GBN-AG trade line.
+
+The subdivision code is the one of the three a GBN-AG payload still carries a `urlId` beside, naming `https://refdata.tbc.defra.gov.uk/country_subdivisions` — a path that serves no list. That `urlId` is outside the contract above: a consumer must ignore it, and the samples here show the subdivision without it.
 
 ## Placeholder hosts
 
@@ -101,7 +103,7 @@ Three hosts in these schemas, contexts and codelists do not resolve yet, and are
 - `https://codelists.tbc.defra.gov.uk/...` — the Defra codelist service.
 - `https://defra.gov.uk/trade/unvtd/profile#` — the `defraUnvtdProfile` namespace every minted Defra term expands under. Its terms are documented in `contexts/defra-unvtd-profile-vocabulary.jsonld` rather than published at the namespace.
 
-The two Defra hosts are both permanent: a scheme URL under one of them stays under it, and neither is a step towards serving everything from a single host. The host-rename action in `profiles/imports/gb/pims-data-mapping.md` is about bringing the CHED, INTRA and reference-data profiles' Defra scheme URLs onto these hosts, not about merging the two, and nothing about GBN-AG's hosts is left to settle.
+The two Defra hosts are both permanent: a scheme URL under one of them stays under it, and neither is a step towards serving everything from a single host. The host-rename action in `profiles/imports/gb/pims-data-mapping.md` is about bringing the CHED, INTRA and reference-data profiles' Defra scheme URLs onto these hosts, not about merging the two.
 
 What is settled under those two hosts is the URL of a list that has a file, and nothing else:
 
