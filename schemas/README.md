@@ -97,9 +97,16 @@ Three value spaces take this rule: the country subdivision code on `subordinateT
 
 Three hosts in these schemas, contexts and codelists do not resolve yet, and are placeholders for services that are not live:
 
-- `https://refdata.tbc.defra.gov.uk/...` — the Defra reference-data service. Until it is live, the lists it will serve are the files under `schemas/codelists/`, each declaring its eventual URL as its `$id`. The URL does not change when the service goes live.
-- `https://codelists.tbc.defra.gov.uk/...` — the same arrangement for the codelists served under that host.
+- `https://refdata.tbc.defra.gov.uk/...` — the Defra reference-data service.
+- `https://codelists.tbc.defra.gov.uk/...` — the Defra codelist service.
 - `https://defra.gov.uk/trade/unvtd/profile#` — the `defraUnvtdProfile` namespace every minted Defra term expands under. Its terms are documented in `contexts/defra-unvtd-profile-vocabulary.jsonld` rather than published at the namespace.
+
+The two Defra hosts are both permanent: a scheme URL under one of them stays under it, and neither is a step towards serving everything from a single host. The host-rename action in `profiles/imports/gb/pims-data-mapping.md` is about bringing the CHED, INTRA and reference-data profiles' Defra scheme URLs onto these hosts, not about merging the two, and nothing about GBN-AG's hosts is left to settle.
+
+What is settled under those two hosts is the URL of a list that has a file, and nothing else:
+
+- **Fixed.** The six URLs a file under `codelists/` declares as its own `$id`: `gbn-ag-purposes`, `gbn-ag-internal-market-purposes`, `gbn-ag-goods-certified-as`, `gbn-ag-notification-status` and `gbn-ag-document-types` on `refdata.tbc.defra.gov.uk`, and `animal_identifier_types` on `codelists.tbc.defra.gov.uk`. The file is the working list until the service is live, and the URL does not change when it goes live.
+- **Provisional.** Every other Defra scheme URL: `cph_number`, `bcp_reference`, `uk_transporter_authorisation`, `vessel_name`, `road_vehicle_registration`, `regulatory_procedure_type` and `species_class`. No file declares any of them, and both the host and the path segment wait on the reference-data service's own publication — as `profiles/imports/gb/pims-data-mapping.md` records for `uk_transporter_authorisation`. Treat one of these as a label for the scheme, not as an identifier that will survive.
 
 Every other absolute URL in these schemas, contexts, codelists and samples resolves: the UN/CEFACT vocabulary and D23B context at `vocabulary.uncefact.org`, the UN/CEFACT LOCODE and UNTDID registers at `service.unece.org` (a `urlId` in the GBN-AG samples pins the LOCODE register), the JSON Schema meta-schemas, the TRACES codelists at `traces-codelists.ec.europa.eu`, and this repository's own raw URLs at a release tag. The UN/CEFACT BuyShipPay meta-library at `raw.githubusercontent.com/uncefact` resolves too, and is named by the validator scripts rather than by any artefact.
 
