@@ -35,7 +35,7 @@ The pull-request check runs `npm test`, `validate-schemas`, `validate-samples` a
 
 **UNVTD + UN/CEFACT vocabulary-first.** JSON Schema defines structure; JSON-LD context maps keys to UN/CEFACT D23B vocabulary IRIs. The repo deliberately does **not** use the older SPSCertificate-nested inheritance pattern as the primary design.
 
-When adding to a profile, prefer extending the canonical core schema (`schemas/core/defra-unvtd-canonical-core-v1.schema.json`) and naming properties to match BSP D23B composite names (with the `Type` suffix dropped). Codelist-bearing properties are typed as open strings — **not** enums — so reference-data changes do not force schema releases. The list a value is drawn from is carried in the sibling `urlId`, not in the schema.
+When adding to a profile, prefer extending the canonical core schema (`schemas/core/defra-unvtd-canonical-core-v1.schema.json`) and naming properties to match BSP D23B composite names (with the `Type` suffix dropped). Codelist-bearing properties are typed as open strings — **not** enums — so reference-data changes do not force schema releases. The list a value is drawn from is carried in the sibling `urlId`, not in the schema. A value Defra MDM serves is the exception: MDM publishes no dereferenceable list, so the description names MDM and no `urlId` accompanies the value — see "MDM-sourced value spaces" in `schemas/README.md`.
 
 ## Schema layering
 

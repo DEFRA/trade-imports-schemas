@@ -123,7 +123,6 @@
         "subordinateTradeCountrySubDivision": [
           {
             "identifier": "ES-CN",
-            "urlId": "https://refdata.tbc.defra.gov.uk/country_subdivisions",
             "functionTypeCode": {
               "content": "106"
             }
@@ -206,7 +205,7 @@
               "applicableClassification": [
                 {
                   "systemId": "CN",
-                  "classCode": { "value": "0102", "urlId": "https://traces-codelists.ec.europa.eu/cn" }
+                  "classCode": { "value": "0102" }
                 }
               ],
               "description": ["Live bovine animals"],

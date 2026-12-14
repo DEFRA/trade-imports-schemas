@@ -85,6 +85,14 @@ When adding a new property or class to a core or profile schema, check the canon
 
 A name UN/CEFACT models as an attribute of a data type rather than as a property has no IRI to bridge to, and none is minted for it. `unitCode` is the one such name in these schemas: `{ "content": 5, "unitCode": "H87" }` is one measurement, not two facts. `scripts/check-coherence.js` exempts it by name.
 
+## MDM-sourced value spaces
+
+A coded value usually carries a sibling `urlId` naming the list it is drawn from. A value Defra MDM serves is the exception: it names MDM in the schema description and carries no `urlId`, and no file under `codelists/` holds its codes.
+
+MDM is Defra's internal master-data system, reached through `trade-imports-reference-data`. Its `/commodities` endpoint is a paged search rather than an enumerable register, it is not published, and its registers are large and owned elsewhere. A URL pinned at it would not dereference, and a file copying its codes in would be a snapshot that goes stale — the same reason `UNCL3227` `functionTypeCode` is held as an open string rather than an enum.
+
+Three value spaces take this rule: the country subdivision code on `subordinateTradeCountrySubDivision.identifier`, the `CN` commodity code on `applicableClassification[].classCode.value`, and the commodity-form `typeCode` on a GBN-AG trade line.
+
 ## Placeholder hosts
 
 Three hosts in these schemas, contexts and codelists do not resolve yet, and are placeholders for services that are not live:

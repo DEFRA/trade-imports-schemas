@@ -194,7 +194,7 @@
               "applicableClassification": [
                 {
                   "systemId": "CN",
-                  "classCode": { "value": "01061900", "urlId": "https://traces-codelists.ec.europa.eu/cn" }
+                  "classCode": { "value": "01061900" }
                 }
               ],
               "description": ["Other live mammals"],
@@ -252,7 +252,7 @@
               "applicableClassification": [
                 {
                   "systemId": "CN",
-                  "classCode": { "value": "0101", "urlId": "https://traces-codelists.ec.europa.eu/cn" }
+                  "classCode": { "value": "0101" }
                 }
               ],
               "description": ["Live horses"],
@@ -291,7 +291,7 @@
               "applicableClassification": [
                 {
                   "systemId": "CN",
-                  "classCode": { "value": "01061900", "urlId": "https://traces-codelists.ec.europa.eu/cn" }
+                  "classCode": { "value": "01061900" }
                 }
               ],
               "description": ["Other live mammals"],

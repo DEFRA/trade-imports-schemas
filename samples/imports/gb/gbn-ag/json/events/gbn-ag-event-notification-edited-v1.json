@@ -25,7 +25,7 @@
               "applicableClassification": [
                 {
                   "systemId": "CN",
-                  "classCode": { "value": "0101", "urlId": "https://traces-codelists.ec.europa.eu/cn" }
+                  "classCode": { "value": "0101" }
                 }
               ]
             }
