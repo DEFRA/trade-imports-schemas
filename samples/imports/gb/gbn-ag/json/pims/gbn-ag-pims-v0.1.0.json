@@ -102,7 +102,7 @@
             {
               "applicableClassification": {
                 "systemId": "CN",
-                "classCode": { "value": "01020000" }
+                "classCode": { "value": "0102" }
               },
               "specifiedLineTradeDelivery": [
                 {

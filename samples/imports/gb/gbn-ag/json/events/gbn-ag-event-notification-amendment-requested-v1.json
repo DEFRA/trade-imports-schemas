@@ -221,7 +221,7 @@
                 "applicableClassification": [
                   {
                     "systemId": "CN",
-                    "classCode": { "value": "01020000", "urlId": "https://traces-codelists.ec.europa.eu/cn" }
+                    "classCode": { "value": "0102", "urlId": "https://traces-codelists.ec.europa.eu/cn" }
                   },
                   {
                     "systemId": "SPECIES_CLASS",

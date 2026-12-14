@@ -143,7 +143,7 @@
                 {
                   "systemId": "CN",
                   "systemName": "Combined Nomenclature",
-                  "classCode": { "value": "01020000" }
+                  "classCode": { "value": "0102" }
                 }
               ],
               "description": ["Cattle"],
@@ -181,7 +181,7 @@
               "applicableClassification": [
                 {
                   "systemId": "CN",
-                  "classCode": { "value": "01012910" }
+                  "classCode": { "value": "0101" }
                 }
               ],
               "description": ["Live horses"],
