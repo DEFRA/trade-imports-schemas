@@ -79,11 +79,6 @@
       "description": "Defra code. The date the eggs were produced, as YYYY-MM-DD."
     },
     {
-      "code": "BIRD_BREED",
-      "label": "Bird breed",
-      "description": "Defra code. The breed of the bird, as free text."
-    },
-    {
       "code": "EGG_MARK",
       "label": "Egg mark",
       "description": "Defra code. The mark carried by the egg."
