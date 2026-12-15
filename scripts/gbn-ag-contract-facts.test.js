@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import Ajv2020 from 'ajv/dist/2020.js'
 import addFormats from 'ajv-formats'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -12,6 +12,8 @@ import { NOTIFICATION_EVENTS, eventSchemaFilename } from './lib/gbn-ag-events.js
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const GB = resolve(__dirname, '../schemas/profiles/imports/gb')
 const CONTEXTS = resolve(__dirname, '../schemas/contexts')
+const CODELISTS = resolve(__dirname, '../schemas/codelists')
+const GBN_AG_SAMPLES = resolve(__dirname, '../samples/imports/gb/gbn-ag/json')
 
 const readJson = (path) => JSON.parse(readFileSync(resolve(GB, path), 'utf-8'))
 
@@ -178,5 +180,28 @@ test('every GBN-AG sample key the Defra contexts bind resolves to its UN/CEFACT 
     const binding = resolveTerm(name)
     assert.ok(binding, `sample key "${name}" resolves to no IRI in the Defra contexts`)
     assert.equal(binding.rawId, expected, `sample key "${name}" is bound to the wrong IRI`)
+  }
+})
+
+test('the contract names every codelist at the URL that codelist declares as its $id', () => {
+  const codelists = readdirSync(CODELISTS).filter((name) => name.endsWith('.json'))
+  assert.ok(codelists.length > 0, 'no codelist files were found')
+
+  const readAll = (directory) =>
+    readdirSync(directory, { recursive: true })
+      .filter((name) => String(name).endsWith('.json'))
+      .map((name) => readFileSync(resolve(directory, String(name)), 'utf-8'))
+      .join('')
+
+  // A list is pinned per value on a sibling urlId, or named in prose where a const fixes the value space.
+  const contract = readAll(GBN_AG_SAMPLES) + readAll(GB)
+
+  for (const name of codelists) {
+    const { $id } = JSON.parse(readFileSync(resolve(CODELISTS, name), 'utf-8'))
+    assert.ok($id, `${name} declares no $id`)
+    assert.ok(
+      contract.includes($id),
+      `no GBN-AG sample or schema names ${name} at the URL it declares as its $id, ${$id}`
+    )
   }
 })

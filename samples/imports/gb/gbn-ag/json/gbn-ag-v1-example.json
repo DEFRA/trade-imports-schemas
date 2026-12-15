@@ -187,7 +187,7 @@
         "urlId": "https://refdata.tbc.defra.gov.uk/uk_transporter_authorisation",
         "partyRoleCode": { "value": "CA" },
         "partyTypeCode": [
-          { "value": "COMMERCIAL_TRANSPORTER", "urlId": "https://traces-codelists.ec.europa.eu/operator_activity_type" },
+          { "value": "COMMERCIAL_TRANSPORTER", "urlId": "https://refdata.tbc.defra.gov.uk/gbn-ag-transporter-types" },
           { "value": "TRANSPORTER", "urlId": "https://traces-codelists.ec.europa.eu/classification_section_code" }
         ],
         "postalAddress": {
