@@ -85,6 +85,14 @@ When adding a new property or class to a core or profile schema, check the canon
 
 A name UN/CEFACT models as an attribute of a data type rather than as a property has no IRI to bridge to, and none is minted for it. `unitCode` is the one such name in these schemas: `{ "content": 5, "unitCode": "H87" }` is one measurement, not two facts. `scripts/check-coherence.js` exempts it by name.
 
+### Where the context is named, and where it is not
+
+A profile names its context in the `x-context` keyword: the profile schema declares which context file governs payloads validated against it. `gbn-ag-contract-facts.test.js` asserts the file it names exists, and `scripts/build-data-dictionary.js` follows it to resolve each key's IRI.
+
+`x-context` is a statement about the contract, not an instruction to put a context on the wire. The three GBN-AG payload examples carry a top-level `@context` because a payload example is a standalone document a reader may expand on its own. **The event samples deliberately carry no `data["@context"]`, because the published event does not carry one.** A context travelling with every message only earns its place if something expands live events as JSON-LD, and nothing in the system does — the one in-stack consumer of the event binds the payload to a record and would have to be told to ignore the key.
+
+So a consumer reading an event resolves its keys through the context the profile names, fetched once, rather than through a context repeated in every message. If a consumer that expands events arrives later, the context becomes one more component on the published payload and a rule in `validate-samples.js` requiring it — neither of which is undone by leaving it out now.
+
 ## MDM-sourced value spaces
 
 A coded value usually carries a sibling `urlId` naming the list it is drawn from. A value Defra MDM serves is the exception: it names MDM in the schema description, no file under `codelists/` holds its codes, and no `urlId` qualifies it — a `urlId` sent beside one is not part of the contract, and a consumer must ignore it rather than resolve it.
