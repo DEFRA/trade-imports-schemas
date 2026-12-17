@@ -60,7 +60,7 @@
       },
       "despatchParty": {
         "identifier": "FR-69-HLD-00012",
-        "urlId": "https://refdata.tbc.defra.gov.uk/operator_activity_id",
+        "urlId": "https://traces-codelists.ec.europa.eu/operator_activity_id",
         "name": "Ferme du Massif Central",
         "partyRoleCode": { "value": "PW" },
         "postalAddress": {
@@ -91,7 +91,7 @@
         "urlId": "https://refdata.tbc.defra.gov.uk/uk_transporter_authorisation",
         "partyRoleCode": { "value": "CA" },
         "partyTypeCode": [
-          { "value": "COMMERCIAL_TRANSPORTER", "urlId": "https://traces-codelists.ec.europa.eu/operator_activity_type" }
+          { "value": "COMMERCIAL_TRANSPORTER", "urlId": "https://refdata.tbc.defra.gov.uk/gbn-ag-transporter-types" }
         ],
         "postalAddress": {
           "lineOne": "Unit 6, Bally Business Centre",
@@ -103,7 +103,6 @@
         "code": { "value": "FR" },
         "subordinateTradeCountrySubDivision": {
           "identifier": "FR-MQ",
-          "urlId": "https://refdata.tbc.defra.gov.uk/country_subdivisions",
           "functionTypeCode": { "content": "106" }
         },
         "regionOfOriginCode": "FR-01"
@@ -122,7 +121,7 @@
           "modeCode": 1,
           "usedLogisticsTransportMeans": { "name": "MV CATTLE CARRIER" },
           "transportContractRelatedReferencedDocument": [
-            { "typeCode": "705", "identifier": "BOL-2026-CC-0042" }
+            { "typeCode": "705", "urlId": "https://refdata.tbc.defra.gov.uk/gbn-ag-document-types", "identifier": "BOL-2026-CC-0042" }
           ],
           "arrivalEvent": [
             {
@@ -145,7 +144,7 @@
                 {
                   "systemId": "CN",
                   "systemName": "Combined Nomenclature",
-                  "classCode": { "value": "01020000" }
+                  "classCode": { "value": "0102" }
                 }
               ],
               "description": ["Cattle"],
@@ -183,7 +182,7 @@
               "applicableClassification": [
                 {
                   "systemId": "CN",
-                  "classCode": { "value": "01012910" }
+                  "classCode": { "value": "0101" }
                 }
               ],
               "description": ["Live horses"],

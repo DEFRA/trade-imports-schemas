@@ -3,12 +3,14 @@
   "$id": "gbn-ag-event-notification-deleted-v1.schema.json",
   "title": "GBN-AG NotificationDeleted event (v1)",
   "description": "Event emitted when a draft GBN-AG notification is deleted before submission (DRAFT -> DELETED). The data payload carries only what is needed to identify the notification and signal the deletion: the notification `identifier` and `notificationStatusCode = DELETED`. A draft has no submitted snapshot to carry forward.",
+  "version": "1.0.0",
 
   "allOf": [
     { "$ref": "profiles/imports/messaging/event-envelope-v1.schema.json" },
     {
       "type": "object",
       "properties": {
+        "aggregateId":   { "$ref": "gbn-ag-v1.schema.json#/$defs/gbnAgNotificationAggregateId" },
         "aggregateType": { "const": "Notification" },
         "subType":       { "const": "GBN-AG" },
         "eventType":     { "const": "uk.gov.defra.imports.notification.NotificationDeleted" },
@@ -22,7 +24,7 @@
               "type": "object",
               "required": ["identifier", "notificationStatusCode"],
               "properties": {
-                "identifier":             { "type": "string" },
+                "identifier":             { "$ref": "gbn-ag-v1.schema.json#/$defs/gbnAgNotificationReference" },
                 "notificationStatusCode": { "const": "DELETED" }
               }
             }

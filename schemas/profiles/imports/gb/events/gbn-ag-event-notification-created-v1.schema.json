@@ -3,12 +3,14 @@
   "$id": "gbn-ag-event-notification-created-v1.schema.json",
   "title": "GBN-AG NotificationCreated event (v1)",
   "description": "Event emitted when a new GBN-AG notification is created (entry -> DRAFT). The data payload carries the minimum to identify the notification and pin the goods: the notification `identifier`, the workflow status (`notificationStatusCode = DRAFT`), the consignment-level `originCountry`, and at least one trade line with an `applicableClassification`. Sub-shapes reference `gbn-ag-v1.schema.json`'s `$def`s (and the core `TradeCountry`) so any change to the canonical types flows through. The full SUBMITTED-grade contract lives on the NotificationSubmitted event.",
+  "version": "1.0.0",
 
   "allOf": [
     { "$ref": "profiles/imports/messaging/event-envelope-v1.schema.json" },
     {
       "type": "object",
       "properties": {
+        "aggregateId":   { "$ref": "gbn-ag-v1.schema.json#/$defs/gbnAgNotificationAggregateId" },
         "aggregateType": { "const": "Notification" },
         "subType":       { "const": "GBN-AG" },
         "eventType":     { "const": "uk.gov.defra.imports.notification.NotificationCreated" },
@@ -22,7 +24,7 @@
               "type": "object",
               "required": ["identifier", "notificationStatusCode"],
               "properties": {
-                "identifier":             { "type": "string" },
+                "identifier":             { "$ref": "gbn-ag-v1.schema.json#/$defs/gbnAgNotificationReference" },
                 "notificationStatusCode": { "const": "DRAFT" }
               }
             },

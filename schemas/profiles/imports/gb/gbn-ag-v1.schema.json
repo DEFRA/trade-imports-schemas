@@ -3,7 +3,8 @@
   "$id": "gbn-ag-v1.schema.json",
   "title": "GBN-AG - GB Notification for Animals and Germinals (v1)",
   "description": "Defra import pre-notification schema for live animals and germinals. Derives from the canonical Defra UNVTD core (CertificatePayload)",
-  "version": "0.0.1",
+  "version": "1.0.0",
+  "x-context": "../../../contexts/defra-unvtd-gbn-ag-v1.context.jsonld",
 
   "allOf": [
     {
@@ -22,10 +23,7 @@
           "required": ["identifier", "firstSignatoryAuthentication"],
           "properties": {
             "issuer": false,
-            "identifier": {
-              "type": "string",
-              "description": "The final agreed format is `GBN-AG-26-7K8M2P`. `GBN` is Great Britain Notification, `AG` is Animals and Germinals, `26` is the two-digit year of allocation, and `7K8M2P` is a six-character Crockford base32 non-guessable body. The scheme is reusable for other GB import journeys (for example `GBN-P-26-XXXXXX` for Products of Animal Origin, `GBN-PP-26-XXXXXX` for Plants)."
-            },
+            "identifier": { "$ref": "#/$defs/gbnAgNotificationReference" },
             "documentTypeCode": {
               "type": "string",
               "description": "UNTDID 1001 code. GBN-AG leaves this optional and unset today because a UK pre-notification code has not yet been decided. INTRA and CHED carry codes 666/856 and 636 respectively."
@@ -49,7 +47,7 @@
             },
             "firstSignatoryAuthentication": {
               "type": "object",
-              "description": "Beyond the primary signature, this hosts the consignment's coded declaration clauses on `includedClause[]`: the reason for import (`identifier` `PURPOSE`) and what the animals are certified for (`identifier` `GOODS_CERTIFIED_AS`), each carrying its value in `content` with the sibling `urlId` naming the `ched_consignment_clause` codelist. GBN-AG requires both clauses to be present. When the `PURPOSE` clause `content` is `INTERNAL_MARKET`, the payload must also include a clause with `identifier` `INTERNAL_MARKET_PURPOSE` declaring the fine-grained agricultural intent (slaughter / breeding / fattening / production / transfer of ownership), drawn from the same codelist.",
+              "description": "Beyond the primary signature, this hosts the consignment's coded declaration clauses on `includedClause[]`: the reason for import (`identifier` `PURPOSE`, drawn from https://refdata.tbc.defra.gov.uk/gbn-ag-purposes) and what the animals are certified for (`identifier` `GOODS_CERTIFIED_AS`, drawn from https://refdata.tbc.defra.gov.uk/gbn-ag-goods-certified-as), each carrying its value in `content` with the sibling `urlId` naming the list that value came from. GBN-AG requires both clauses to be present. When the `PURPOSE` clause `content` is `INTERNAL_MARKET`, the payload must also include a clause with `identifier` `INTERNAL_MARKET_PURPOSE` declaring the fine-grained agricultural intent (slaughter / breeding / fattening / production / transfer of ownership), drawn from https://refdata.tbc.defra.gov.uk/gbn-ag-internal-market-purposes. The three lists are in `schemas/codelists/`, and each reuses the TRACES `ched_consignment_clause` code where TRACES has one for the same value.",
               "required": ["includedClause"],
               "properties": {
                 "includedClause": {
@@ -62,7 +60,7 @@
                         "properties": { "identifier": { "const": "PURPOSE" } },
                         "required": ["identifier"]
                       },
-                      "description": "Must contain a clause declaring the Reason for Import (identifier='PURPOSE'; urlId points at the ched_consignment_clause codelist)."
+                      "description": "Must contain a clause declaring the Reason for Import (identifier='PURPOSE'; urlId points at https://refdata.tbc.defra.gov.uk/gbn-ag-purposes)."
                     },
                     {
                       "contains": {
@@ -70,7 +68,7 @@
                         "properties": { "identifier": { "const": "GOODS_CERTIFIED_AS" } },
                         "required": ["identifier"]
                       },
-                      "description": "Must contain a clause declaring the Animals Certified For category (identifier='GOODS_CERTIFIED_AS'; urlId points at the ched_consignment_clause codelist)."
+                      "description": "Must contain a clause declaring the Animals Certified For category (identifier='GOODS_CERTIFIED_AS'; urlId points at https://refdata.tbc.defra.gov.uk/gbn-ag-goods-certified-as)."
                     }
                   ]
                 }
@@ -111,11 +109,11 @@
               "description": "The party the animals will be delivered to at the immediate destination - the contractual delivery point, which may be temporary. The post-movement permanent home is carried separately: per-animal `permanentLocation`, or the consignment's `finalDestinationLocation` for livestock."
             },
             "carrier": {
-              "description": "The person or organisation responsible for moving the goods from the consignment's despatch point to the delivery point. The party's role is carried on `partyRoleCode` as `CA` (Carrier, UNTDID 3035). Pre-notifications distinguish commercial from private transporters via the `operator_activity_type` code on `partyTypeCode`, and the two are mutually exclusive: a transporter is one or the other, never both. `partyTypeCode` is an array of coded values: a single entry for the common case where the party carries one classification; multiple entries when the party carries codes from more than one TRACES list (e.g. an `operator_activity_type` code plus a `classification_section_code`). The array holds codes from different lists, not two transporter types. To read the transporter type, take the entry whose `urlId` is the `operator_activity_type` list. `identifier` is an optional party identifier, with `urlId` naming the register it is drawn from."
+              "description": "The person or organisation responsible for moving the goods from the consignment's despatch point to the delivery point. The party's role is carried on `partyRoleCode` as `CA` (Carrier, UNTDID 3035). Pre-notifications distinguish commercial from private transporters via the transporter-type code on `partyTypeCode`, and the two are mutually exclusive: a transporter is one or the other, never both. `partyTypeCode` is an array of coded values: a single entry for the common case where the party carries one classification; multiple entries when the party carries codes from more than one list (e.g. a transporter-type code plus a `classification_section_code` code, which stays on its TRACES list). The array holds codes from different lists, not two transporter types. To read the transporter type, take the entry whose `urlId` is the GBN-AG transporter-types list. `identifier` is an optional party identifier, with `urlId` naming the register it is drawn from."
             },
             "originCountry": {
               "$ref": "#/$defs/gbnAgOriginCountry",
-              "description": "The country where the animals lived before being exported. For most live-animal imports, country of origin is set by where the animals spent the required residency period defined by the GB health certificate for the species. It's a residency-and-health fact, not a logistics one: how the animals were physically despatched (direct from the farm, via an assembly centre, via a processing plant) doesn't affect what goes here. Required, exactly one per certificate. Consignments with animals from different residence countries are always split across separate certificates, one per residence country - there is no consolidation rule that lets a single certificate carry mixed residence countries. Registered horses re-entering Great Britain are a special case: their country of origin is the country they were last consigned from, not where they originally resided. `exportCountry` is a different fact (the country the consignment was physically despatched from), which usually matches but doesn't have to. Two further facts say where within the country the animals came from, and are carried separately: the country subdivision (for example the Canary Islands, Spain) is the subdivision ('106') entry in `subordinateTradeCountrySubDivision`, with its MDM subdivision code in `identifier`, `urlId` naming the MDM subdivision list (https://refdata.tbc.defra.gov.uk/country_subdivisions) - MDM codes are not all ISO 3166-2 - and `code.value` holding the parent country; the region of origin code from the health certificate (the disease zone) is `regionOfOriginCode`."
+              "description": "The country where the animals lived before being exported. For most live-animal imports, country of origin is set by where the animals spent the required residency period defined by the GB health certificate for the species. It's a residency-and-health fact, not a logistics one: how the animals were physically despatched (direct from the farm, via an assembly centre, via a processing plant) doesn't affect what goes here. Required, exactly one per certificate. Consignments with animals from different residence countries are always split across separate certificates, one per residence country - there is no consolidation rule that lets a single certificate carry mixed residence countries. Registered horses re-entering Great Britain are a special case: their country of origin is the country they were last consigned from, not where they originally resided. `exportCountry` is a different fact (the country the consignment was physically despatched from), which usually matches but doesn't have to. Two further facts say where within the country the animals came from, and are carried separately: the country subdivision (for example the Canary Islands, Spain) is the subdivision ('106') entry in `subordinateTradeCountrySubDivision`, with its subdivision code in `identifier` and `code.value` holding the parent country; the region of origin code from the health certificate (the disease zone) is `regionOfOriginCode`. The subdivision code comes from Defra MDM, not from ISO 3166-2, so no sibling `urlId` qualifies it: a consumer must ignore any `urlId` sent beside it rather than resolve it - see \"MDM-sourced value spaces\" in schemas/README.md."
             },
             "exportCountry": {
               "description": "The country the consignment was exported from. Optional on GBN-AG: populate when it differs from `originCountry` (for example animals produced in one country and exported via another). For the common case where origin and export coincide, leave this empty and carry the value on `originCountry`."
@@ -130,7 +128,15 @@
               "description": "The UK port (or point) of entry the consignment arrives at, sourced from the MDM Countries API restricted to ports handling arrivals from EU and EFTA countries within scope of the GBN-AG journey under EU-Reset. `identifier` carries the port reference (typically a UN/LOCODE like `GBHUL`); `name` carries the human-readable port name. This slot is the structural anchor for identifying the UK arrival event: the `arrivalEvent` whose `occurrenceLogisticsLocation.identifier` matches this slot's `identifier` is the leg arriving at the UK port. Distinct from any inspection point under `applicableCrossBorderRegulatoryProcedure`, which is a separate regulatory concept."
             },
             "mainCarriageLogisticsTransportMovement": {
-              "description": "The transport legs that move the consignment to the UK port of entry. Producers may populate any number of legs. The consumer rule for finding the UK port arrival is to match `arrivalEvent.occurrenceLogisticsLocation.identifier` against `unloadingBaseportLocation.identifier`. On the UK-arrival leg, `identifier` with its `urlId` register carries the V4 Transport identification value. Intra-EU upstream legs are modelled here; post-port onward legs are not. The Reason for Import clause distinguishes transit from internal-market cases."
+              "description": "The transport legs that move the consignment to the UK port of entry. Producers may populate any number of legs. The consumer rule for finding the UK port arrival is to match `arrivalEvent.occurrenceLogisticsLocation.identifier` against `unloadingBaseportLocation.identifier`. On the UK-arrival leg, `identifier` with its `urlId` register carries the V4 Transport identification value. Intra-EU upstream legs are modelled here; post-port onward legs are not. The Reason for Import clause distinguishes transit from internal-market cases.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "transportContractRelatedReferencedDocument": {
+                    "items": { "$ref": "#/$defs/transportReferencedDocument" }
+                  }
+                }
+              }
             },
             "importer": {
               "$ref": "defra-unvtd-canonical-core-v1.schema.json#/$defs/TradeParty",
@@ -173,13 +179,38 @@
   ],
 
   "$defs": {
+    "gbnAgNotificationReference": {
+      "type": "string",
+      "pattern": "^GBN-AG-[0-9]{2}-[0-9A-HJKMNP-TV-Z]{6}$",
+      "description": "The notification reference, for example `GBN-AG-26-7K8M2P`. `GBN` is Great Britain Notification, `AG` is Animals and Germinals, `26` is the two-digit year of allocation, and `7K8M2P` is a six-character Crockford base32 non-guessable body - the 32 characters `0`-`9` and `A`-`Z` without the look-alikes `I`, `L`, `O` and `U`. The scheme is reusable for other GB import journeys (for example `GBN-P-26-XXXXXX` for Products of Animal Origin, `GBN-PP-26-XXXXXX` for Plants)."
+    },
+    "gbnAgNotificationAggregateId": {
+      "type": "string",
+      "pattern": "^Imports\\.Notification\\.GBN-AG\\.GBN-AG-[0-9]{2}-[0-9A-HJKMNP-TV-Z]{6}$",
+      "description": "The event envelope's compound key for a GBN-AG notification: the fixed prefix `Imports.Notification.GBN-AG.` followed by the notification reference the payload's `exchangedDocument.identifier` carries. The prefix is pinned, so a publisher that renames it fails validation. The reference body is spelled out again here because a JSON Schema `pattern` cannot be composed from another `pattern`; `gbnAgNotificationReference` states the same body for the identifier itself."
+    },
+    "gbnAgDocumentTypeListUrl": {
+      "type": "string",
+      "format": "uri",
+      "const": "https://refdata.tbc.defra.gov.uk/gbn-ag-document-types",
+      "description": "The GBN-AG document-type codelist, named by the sibling urlId of every referenced document in this profile: a static list that copies in the UNTDID 1001 codes GBN-AG uses and adds Defra codes GBN1 to GBN4 for document types UNTDID 1001 has no code for."
+    },
     "accompanyingReferencedDocument": {
       "type": "object",
-      "description": "An accompanying document. typeCode is a code from the GBN-AG document-type codelist (https://refdata.tbc.defra.gov.uk/gbn-ag-document-types), a static list that copies in the UNTDID 1001 codes GBN-AG uses and adds Defra codes GBN1 to GBN4 for document types UNTDID 1001 has no code for. The sibling urlId always names that codelist. 916 (Related document) is sent only when the notifier chooses \"Other supporting documents\"; it is never a default.",
+      "description": "An accompanying document. typeCode is a code from the GBN-AG document-type codelist, and the sibling urlId always names that codelist. 916 (Related document) is sent only when the notifier chooses \"Other supporting documents\"; it is never a default.",
       "required": ["typeCode", "urlId"],
       "properties": {
         "typeCode": { "type": "string" },
-        "urlId": { "type": "string", "format": "uri", "const": "https://refdata.tbc.defra.gov.uk/gbn-ag-document-types" }
+        "urlId": { "$ref": "#/$defs/gbnAgDocumentTypeListUrl" }
+      }
+    },
+    "transportReferencedDocument": {
+      "type": "object",
+      "description": "The transport document a movement leg travels under - the bill of lading, sea waybill, rail or road consignment note or air waybill, by mode. typeCode is a code from the same GBN-AG document-type codelist an accompanying document's typeCode is drawn from, and the sibling urlId always names that codelist. typeCode follows the leg's means of transport, so a notification carrying the document reference before the means of transport has been answered sends the reference and the codelist without it.",
+      "required": ["urlId"],
+      "properties": {
+        "typeCode": { "type": "string" },
+        "urlId": { "$ref": "#/$defs/gbnAgDocumentTypeListUrl" }
       }
     },
     "finalDestinationLocation": {
@@ -260,12 +291,7 @@
             },
             "typeCode": {
               "type": "string",
-              "description": "The commodity's form - live animal, semen, embryo, or ova - resolved downstream from Defra reference data keyed on the CN code rather than entered by the trader. The live animals journey does not send it. A germinal sender may, with the sibling `urlId` naming the Defra `species_type` codelist."
-            },
-            "urlId": {
-              "type": "string",
-              "format": "uri",
-              "description": "URL to the codelist this line's typeCode is drawn from."
+              "description": "The commodity's form - live animal, semen, embryo, or ova - resolved downstream from Defra MDM keyed on the commodity code rather than entered by the trader. The live animals journey does not send it; a germinal sender may. It carries no sibling `urlId` - see \"MDM-sourced value spaces\" in schemas/README.md."
             },
             "scientificName": {
               "description": "The species name for the commodity in Latin, resolved from Defra reference data keyed on the CN code rather than entered by the trader. Required for live animals, where every commodity code maps to a species."
@@ -291,7 +317,7 @@
               "description": "Per-animal records. Each entry represents one individual animal on the line. See `tradeProductInstance` for the fields each entry carries (regulatory identifiers, permanent location)."
             },
             "additionalInformationNote": {
-              "description": "GBN-AG carries per-animal identifiers (microchip, passport, ear tag, tattoo, leg ring) here as separate note entries: `subjectCode` `INDIVIDUAL_IDENTIFICATION_NUMBER` and the identifier value in `content` - one note per identifier."
+              "description": "Notes about this trade line, inherited from the core line. The GBN-AG journey sends none: a per-animal identifier is a typed entry on `individualTradeProductInstance[].identifier[]`, which keeps the kind of identifier alongside its value, so a note repeating the bare value would say less than the identifier already does."
             }
           }
         }
@@ -303,7 +329,7 @@
         { "$ref": "defra-unvtd-canonical-core-v1.schema.json#/$defs/ApplicableClassification" },
         {
           "type": "object",
-          "description": "A classification entry on a trade line. `systemId` names the coding system the value is drawn from (`CN` for the customs nomenclature, `SPECIES_CLASS` for the taxonomic class, others as registered). `classCode` is the value within that system. A trade line can carry multiple classification entries when more than one system applies.",
+          "description": "A classification entry on a trade line. `systemId` names the coding system the value is drawn from (`CN` for the customs nomenclature, `SPECIES_CLASS` for the taxonomic class, others as registered). `classCode` is the value within that system. A trade line can carry multiple classification entries when more than one system applies. A `CN` entry's code comes from the Defra MDM commodity list and carries no `urlId` - see \"MDM-sourced value spaces\" in schemas/README.md.",
           "required": ["systemId", "classCode"],
           "properties": {
             "urlId": {

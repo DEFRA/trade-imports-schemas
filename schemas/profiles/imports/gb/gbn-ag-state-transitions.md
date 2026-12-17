@@ -51,6 +51,21 @@ stateDiagram-v2
     DELETED --> [*]
 ```
 
+## Which events cross the boundary
+
+Seven of the eight events leave the INS domain and reach the Trade Data Service (TDS) through the Trade Gateway:
+
+| Event | Crosses to TDS |
+|---|---|
+| `NotificationCreated` | yes |
+| `NotificationSubmitted` | yes |
+| `NotificationAmendmentRequested` | yes |
+| `NotificationSubmissionAmended` | yes |
+| `NotificationAmendmentCancelled` | yes |
+| `NotificationDeleted` | yes |
+| `NotificationSubmissionDeleted` | yes |
+| `NotificationEdited` | no - internal to INS, see below |
+
 ## Internal event: `NotificationEdited`
 
 `NotificationEdited` is internal to the Import Notification Service (INS): the import journey services, GBN-AG among them, plus an aggregation service that keeps a searchable, current-state view of every notification. It is not available to consumers outside INS. The Trade Gateway's outbound filter does not include it, so it never leaves the INS domain.

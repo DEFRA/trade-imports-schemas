@@ -51,6 +51,7 @@ import { dirname, join, resolve as resolvePath } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { ensureRemoteJson } from "./lib/vendor.js";
+import { VOCABULARY_URL, VOCABULARY_VENDOR_PATH } from "./lib/uncefact-vocabulary.js";
 import { walkSchema } from "./data-dictionary/schema-walker.js";
 import { buildContextResolver } from "./data-dictionary/context-resolver.js";
 import { buildVocabularyLookup } from "./data-dictionary/vocabulary-lookup.js";
@@ -61,10 +62,9 @@ const REPO = resolvePath(__dirname, "..");
 
 const VENDOR_DIR = resolvePath(REPO, "build/vendor/uncefact");
 const D23B_CONTEXT_VENDORED = resolvePath(VENDOR_DIR, "unece-context-D23B.jsonld");
-const VOCAB_VENDORED = resolvePath(VENDOR_DIR, "uncefact.jsonld");
+const VOCAB_VENDORED = resolvePath(REPO, VOCABULARY_VENDOR_PATH);
 
 const D23B_CONTEXT_URL = "https://vocabulary.uncefact.org/unece-context-D23B.jsonld";
-const VOCAB_URL = "https://service.unece.org/trade/uncefact/vocabulary/uncefact.jsonld";
 
 // ---------------------------------------------------------------------------
 // Exception map. Intentional name divergences, so the checks do not cry wolf.
@@ -81,7 +81,7 @@ const DEF_TO_CLASS = {
 // components of composite types, bound by D23B or intentionally unbound). Used
 // only to keep C2 (warn-only) signal meaningful.
 const C2_EXEMPT = new Set([
-  "content", "urlId", "typeCode", "schemeId", "schemeName", "schemeAgencyName",
+  "content", "typeCode", "schemeId", "schemeName", "schemeAgencyName",
   "lineOne", "lineTwo", "lineThree", "cityName", "postcodeCode", "countryId",
   "countryName", "countrySubDivisionName", "countrySubDivisionId", "unitCode"
 ]);
@@ -357,7 +357,7 @@ function dedupe(findings) {
 // Vendor deps, run the checks for the named profiles, return deduped findings.
 export async function runChecks(names) {
   await ensureRemoteJson(D23B_CONTEXT_URL, D23B_CONTEXT_VENDORED, "D23B context");
-  await ensureRemoteJson(VOCAB_URL, VOCAB_VENDORED, "D23B vocabulary");
+  await ensureRemoteJson(VOCABULARY_URL, VOCAB_VENDORED, "D23B vocabulary");
 
   const findings = [];
   const stats = [];

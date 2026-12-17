@@ -1,0 +1,17 @@
+{
+  "$id": "https://refdata.tbc.defra.gov.uk/gbn-ag-transporter-types",
+  "title": "GBN-AG transporter types",
+  "description": "Whether the party moving a GBN-AG consignment transports for hire or reward or carries its own animals, used as the value space for the transporter-type entry of specifiedConsignment.carrier.partyTypeCode[]. A transporter is one or the other, never both. Where TRACES operator_activity_type has a code for the same type, that code is used; otherwise the code is a Defra code. TRACES codes are those seen in TRACES CHED and DOCOM data. Each value's description names the journey value it is sent for. This file is the working source of truth in the absence of a live Defra reference-data service; when that service goes live at https://refdata.tbc.defra.gov.uk/, this file is retired and the URL stays the same.",
+  "values": [
+    {
+      "code": "COMMERCIAL_TRANSPORTER",
+      "label": "Commercial transporter",
+      "description": "TRACES operator_activity_type code. Journey value: Commercial."
+    },
+    {
+      "code": "PRIVATE_TRANSPORTER",
+      "label": "Private transporter",
+      "description": "Defra code. TRACES operator_activity_type has no code for a private transporter. Journey value: Private."
+    }
+  ]
+}

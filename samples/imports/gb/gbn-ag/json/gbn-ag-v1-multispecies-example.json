@@ -1,27 +1,27 @@
 {
   "$model": "defra/certificate-internal/1",
   "$schema": "gbn-ag-v1.schema.json",
-  "@context": "../../../../../schemas/contexts/defra-unvtd-gbn-ag-v1.context.jsonld",
+  "@context": "https://raw.githubusercontent.com/DEFRA/trade-imports-schemas/release-gbn-ag-20261217-01/schemas/contexts/defra-unvtd-gbn-ag-v1.context.jsonld",
   "$type": "gbn-ag",
   "exchangedDocument": {
-    "identifier": "GBN-AG-26-1481364-X",
+    "identifier": "GBN-AG-26-2QD7FN",
     "traderAssignedId": "Pets789_GB",
     "firstSignatoryAuthentication": {
       "includedClause": [
         {
           "identifier": "PURPOSE",
           "content": "INTERNAL_MARKET",
-          "urlId": "https://traces-codelists.ec.europa.eu/ched_consignment_clause"
+          "urlId": "https://refdata.tbc.defra.gov.uk/gbn-ag-purposes"
         },
         {
           "identifier": "INTERNAL_MARKET_PURPOSE",
-          "content": "TRANSFER_OF_OWNERSHIP",
-          "urlId": "https://traces-codelists.ec.europa.eu/ched_consignment_clause"
+          "content": "TRANSFER_OF_OWNERSHIP_SALE_GIFT",
+          "urlId": "https://refdata.tbc.defra.gov.uk/gbn-ag-internal-market-purposes"
         },
         {
           "identifier": "GOODS_CERTIFIED_AS",
-          "content": "PETS",
-          "urlId": "https://traces-codelists.ec.europa.eu/ched_consignment_clause"
+          "content": "FURTHER_KEEPING",
+          "urlId": "https://refdata.tbc.defra.gov.uk/gbn-ag-goods-certified-as"
         }
       ]
     },
@@ -75,7 +75,7 @@
       },
       "despatchParty": {
         "identifier": "FR-69-HLD-00031",
-        "urlId": "https://refdata.tbc.defra.gov.uk/operator_activity_id",
+        "urlId": "https://traces-codelists.ec.europa.eu/operator_activity_id",
         "name": "Élevage des Monts d'Or",
         "partyRoleCode": { "value": "PW" },
         "postalAddress": {
@@ -126,6 +126,7 @@
           "transportContractRelatedReferencedDocument": [
             {
               "typeCode": "730",
+              "urlId": "https://refdata.tbc.defra.gov.uk/gbn-ag-document-types",
               "identifier": "CMR-FR-2026-0017"
             }
           ],
@@ -151,6 +152,7 @@
           "transportContractRelatedReferencedDocument": [
             {
               "typeCode": "705",
+              "urlId": "https://refdata.tbc.defra.gov.uk/gbn-ag-document-types",
               "identifier": "BOL-2026-AT-9123"
             }
           ],
@@ -175,7 +177,7 @@
         "name": "MARGARET OKONKWO",
         "partyRoleCode": { "value": "CA" },
         "partyTypeCode": [
-          { "value": "PRIVATE_TRANSPORTER", "urlId": "https://traces-codelists.ec.europa.eu/operator_activity_type" },
+          { "value": "PRIVATE_TRANSPORTER", "urlId": "https://refdata.tbc.defra.gov.uk/gbn-ag-transporter-types" },
           { "value": "TRANSPORTER", "urlId": "https://traces-codelists.ec.europa.eu/classification_section_code" }
         ],
         "postalAddress": {
@@ -194,11 +196,9 @@
               "applicableClassification": [
                 {
                   "systemId": "CN",
-                  "classCode": { "value": "01061900", "urlId": "https://traces-codelists.ec.europa.eu/cn" }
+                  "classCode": { "value": "01061900" }
                 }
               ],
-              "typeCode": "LIVE_ANIMAL",
-              "urlId": "https://refdata.tbc.defra.gov.uk/species_type",
               "description": ["Other live mammals"],
               "scientificName": "Felis catus",
               "commonName": "Cat",
@@ -207,6 +207,23 @@
               ],
               "individualTradeProductInstance": [
                 {
+                  "identifier": [
+                    {
+                      "typeCode": "MICROCHIP",
+                      "content": "mc-cat",
+                      "urlId": "https://codelists.tbc.defra.gov.uk/animal_identifier_types"
+                    },
+                    {
+                      "typeCode": "PASSPORT",
+                      "content": "ppt-cat",
+                      "urlId": "https://codelists.tbc.defra.gov.uk/animal_identifier_types"
+                    },
+                    {
+                      "typeCode": "TATTOO",
+                      "content": "tto-cat",
+                      "urlId": "https://codelists.tbc.defra.gov.uk/animal_identifier_types"
+                    }
+                  ],
                   "permanentLocation": {
                     "name": "Brighton home",
                     "postalAddress": {
@@ -228,37 +245,15 @@
                     "unitCode": "H87"
                   }
                 }
-              ],
-              "additionalInformationNote": [
-                {
-                  "subjectCode": { "value": "INDIVIDUAL_IDENTIFICATION_NUMBER", "urlId": "https://traces-codelists.ec.europa.eu/ched_note_subject_code" },
-                  "content": [
-                    "mc-cat"
-                  ]
-                },
-                {
-                  "subjectCode": { "value": "INDIVIDUAL_IDENTIFICATION_NUMBER", "urlId": "https://traces-codelists.ec.europa.eu/ched_note_subject_code" },
-                  "content": [
-                    "ppt-cat"
-                  ]
-                },
-                {
-                  "subjectCode": { "value": "INDIVIDUAL_IDENTIFICATION_NUMBER", "urlId": "https://traces-codelists.ec.europa.eu/ched_note_subject_code" },
-                  "content": [
-                    "tto-cat"
-                  ]
-                }
               ]
             },
             {
               "applicableClassification": [
                 {
                   "systemId": "CN",
-                  "classCode": { "value": "01012910", "urlId": "https://traces-codelists.ec.europa.eu/cn" }
+                  "classCode": { "value": "0101" }
                 }
               ],
-              "typeCode": "LIVE_ANIMAL",
-              "urlId": "https://refdata.tbc.defra.gov.uk/species_type",
               "description": ["Live horses"],
               "scientificName": "Equus caballus",
               "commonName": "Horse",
@@ -295,11 +290,9 @@
               "applicableClassification": [
                 {
                   "systemId": "CN",
-                  "classCode": { "value": "01061900", "urlId": "https://traces-codelists.ec.europa.eu/cn" }
+                  "classCode": { "value": "01061900" }
                 }
               ],
-              "typeCode": "LIVE_ANIMAL",
-              "urlId": "https://refdata.tbc.defra.gov.uk/species_type",
               "description": ["Other live mammals"],
               "scientificName": "Mustela furo",
               "commonName": "Ferret",
@@ -333,26 +326,6 @@
                     "content": 1,
                     "unitCode": "H87"
                   }
-                }
-              ],
-              "additionalInformationNote": [
-                {
-                  "subjectCode": { "value": "INDIVIDUAL_IDENTIFICATION_NUMBER", "urlId": "https://traces-codelists.ec.europa.eu/ched_note_subject_code" },
-                  "content": [
-                    "mc-ferret"
-                  ]
-                },
-                {
-                  "subjectCode": { "value": "INDIVIDUAL_IDENTIFICATION_NUMBER", "urlId": "https://traces-codelists.ec.europa.eu/ched_note_subject_code" },
-                  "content": [
-                    "ppt-ferret"
-                  ]
-                },
-                {
-                  "subjectCode": { "value": "INDIVIDUAL_IDENTIFICATION_NUMBER", "urlId": "https://traces-codelists.ec.europa.eu/ched_note_subject_code" },
-                  "content": [
-                    "tto-ferret"
-                  ]
                 }
               ]
             }

@@ -13,7 +13,7 @@
       "@id": "defraUnvtdProfile:exchangedDocument",
       "@type": "rdf:Property",
       "rdfs:label": "exchangedDocument",
-      "rdfs:comment": "The document container at the root of a Defra UNVTD certificate payload. Holds the document identifier, the issuer, signatory authentications, included clauses (reason for import, animals certified for, sub-purpose when applicable), and the accompanying reference documents.",
+      "rdfs:comment": "The document container at the root of a Defra UNVTD certificate payload. Holds the document identifier, signatory authentications, included clauses (reason for import, animals certified for, sub-purpose when applicable), and the accompanying reference documents.",
       "schema:rangeIncludes": { "@id": "uncefact:ExchangedDocument" }
     },
     {
@@ -53,7 +53,7 @@
       "@type": "rdf:Property",
       "rdfs:label": "individualTradeProductInstance",
       "rdfs:comment": "Per-animal records on a trade line: one entry per individual animal, each carrying its regulatory identifiers and, for pets, its permanent onward address. The Defra UNVTD profiles attach this association to the trade line item rather than to a trade product, because they carry no trade-product level - classification and species sit on the line. Declaring the trade line as a domain keeps the linked-data meaning consistent with that placement; schema:domainIncludes is additive, so the UN/CEFACT default domain (uncefact:Product) is unchanged and still applies wherever a trade-product level is present.",
-      "schema:domainIncludes": { "@id": "uncefact:TradeLineItem" },
+      "schema:domainIncludes": { "@id": "uncefact:SupplyChainTradeLineItem" },
       "schema:rangeIncludes": { "@id": "uncefact:ProductInstance" }
     },
     {

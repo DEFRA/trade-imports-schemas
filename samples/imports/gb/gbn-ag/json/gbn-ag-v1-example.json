@@ -1,27 +1,27 @@
 {
   "$model": "defra/certificate-internal/1",
   "$schema": "gbn-ag-v1.schema.json",
-  "@context": "../../../../../schemas/contexts/defra-unvtd-gbn-ag-v1.context.jsonld",
+  "@context": "https://raw.githubusercontent.com/DEFRA/trade-imports-schemas/release-gbn-ag-20261217-01/schemas/contexts/defra-unvtd-gbn-ag-v1.context.jsonld",
   "$type": "gbn-ag",
   "exchangedDocument": {
-    "identifier": "GBN-AG-26-0000001-8",
+    "identifier": "GBN-AG-26-7K3F9Q",
     "traderAssignedId": "Imports456_GB",
     "firstSignatoryAuthentication": {
       "includedClause": [
         {
           "identifier": "PURPOSE",
           "content": "INTERNAL_MARKET",
-          "urlId": "https://traces-codelists.ec.europa.eu/ched_consignment_clause"
+          "urlId": "https://refdata.tbc.defra.gov.uk/gbn-ag-purposes"
         },
         {
           "identifier": "INTERNAL_MARKET_PURPOSE",
           "content": "BREEDING",
-          "urlId": "https://traces-codelists.ec.europa.eu/ched_consignment_clause"
+          "urlId": "https://refdata.tbc.defra.gov.uk/gbn-ag-internal-market-purposes"
         },
         {
           "identifier": "GOODS_CERTIFIED_AS",
-          "content": "BREEDING_AND_PRODUCTION",
-          "urlId": "https://traces-codelists.ec.europa.eu/ched_consignment_clause"
+          "content": "FURTHER_KEEPING",
+          "urlId": "https://refdata.tbc.defra.gov.uk/gbn-ag-goods-certified-as"
         }
       ]
     },
@@ -87,7 +87,7 @@
       },
       "despatchParty": {
         "identifier": "ES-38-HLD-00427",
-        "urlId": "https://refdata.tbc.defra.gov.uk/operator_activity_id",
+        "urlId": "https://traces-codelists.ec.europa.eu/operator_activity_id",
         "name": "Granja del Valle de Tenerife",
         "partyRoleCode": { "value": "PW" },
         "postalAddress": {
@@ -123,7 +123,6 @@
         "subordinateTradeCountrySubDivision": [
           {
             "identifier": "ES-CN",
-            "urlId": "https://refdata.tbc.defra.gov.uk/country_subdivisions",
             "functionTypeCode": {
               "content": "106"
             }
@@ -161,6 +160,7 @@
           "transportContractRelatedReferencedDocument": [
             {
               "typeCode": "705",
+              "urlId": "https://refdata.tbc.defra.gov.uk/gbn-ag-document-types",
               "identifier": "doc-ref-BOL"
             }
           ],
@@ -187,7 +187,7 @@
         "urlId": "https://refdata.tbc.defra.gov.uk/uk_transporter_authorisation",
         "partyRoleCode": { "value": "CA" },
         "partyTypeCode": [
-          { "value": "COMMERCIAL_TRANSPORTER", "urlId": "https://traces-codelists.ec.europa.eu/operator_activity_type" },
+          { "value": "COMMERCIAL_TRANSPORTER", "urlId": "https://refdata.tbc.defra.gov.uk/gbn-ag-transporter-types" },
           { "value": "TRANSPORTER", "urlId": "https://traces-codelists.ec.europa.eu/classification_section_code" }
         ],
         "postalAddress": {
@@ -206,11 +206,9 @@
               "applicableClassification": [
                 {
                   "systemId": "CN",
-                  "classCode": { "value": "01020000", "urlId": "https://traces-codelists.ec.europa.eu/cn" }
+                  "classCode": { "value": "0102" }
                 }
               ],
-              "typeCode": "LIVE_ANIMAL",
-              "urlId": "https://refdata.tbc.defra.gov.uk/species_type",
               "description": ["Live bovine animals"],
               "scientificName": "Bos taurus",
               "commonName": "Cattle",
@@ -239,20 +237,6 @@
                     "content": 20,
                     "unitCode": "H87"
                   }
-                }
-              ],
-              "additionalInformationNote": [
-                {
-                  "subjectCode": { "value": "INDIVIDUAL_IDENTIFICATION_NUMBER", "urlId": "https://traces-codelists.ec.europa.eu/ched_note_subject_code" },
-                  "content": [
-                    "et1"
-                  ]
-                },
-                {
-                  "subjectCode": { "value": "INDIVIDUAL_IDENTIFICATION_NUMBER", "urlId": "https://traces-codelists.ec.europa.eu/ched_note_subject_code" },
-                  "content": [
-                    "passport1"
-                  ]
                 }
               ]
             }

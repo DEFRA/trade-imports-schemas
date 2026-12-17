@@ -97,7 +97,7 @@ Each line's declared quantity sits in one slot, `productUnitQuantity`: a number 
       └── includedTradeLineItem[]
           └── applicableClassification[]
   ```
-- **Description:** The CN commodity code for the commodity on the trade line, drawn from the MDM commodity list. Stored on each `applicableClassification[]` entry where `systemId = "CN"`; the value sits at `classCode.value` and the codelist URL at `classCode.urlId`. The MDM commodity list row also carries the common and scientific names, held on the line at `commonName` and `scientificName`. The same CN code may repeat across trade lines when the consignment carries multiple species. **Confirmed PIMS Commodity Species row 1.** **Modified PIMS Commodity Species row 5.** Species Family Name is not in the V4 data model and not in the schema. Out of scope until V4 reintroduces it. **Modified PIMS Commodity Species row 6.** Species Class was removed from V4 in the recent re-export; the schema's SPECIES_CLASS classification is being removed (see queued actions on this row). Stays out until V4 reintroduces it. **Confirmed PIMS Importer Notification - PIMS fields believed not required row 3.** Legacy flat commodity fields superseded by per-species shape (commodity-selection, type-selection, species-selection). **Confirmed PIMS Commodity Species row 2.** Commodity Description lives at description[] on the trade line.
+- **Description:** The CN commodity code for the commodity on the trade line, drawn from the MDM commodity list. Stored on each `applicableClassification[]` entry where `systemId = "CN"`, with the value at `classCode.value` and no `classCode.urlId`: MDM's commodity register is a paged search rather than a list a consumer can dereference, so nothing pins it. The MDM commodity list row also carries the common and scientific names, held on the line at `commonName` and `scientificName`. The same CN code may repeat across trade lines when the consignment carries multiple species. **Confirmed PIMS Commodity Species row 1.** **Modified PIMS Commodity Species row 5.** Species Family Name is not in the V4 data model and not in the schema. Out of scope until V4 reintroduces it. **Modified PIMS Commodity Species row 6.** Species Class was removed from V4 in the recent re-export; the schema's SPECIES_CLASS classification is being removed (see queued actions on this row). Stays out until V4 reintroduces it. **Confirmed PIMS Importer Notification - PIMS fields believed not required row 3.** Legacy flat commodity fields superseded by per-species shape (commodity-selection, type-selection, species-selection). **Confirmed PIMS Commodity Species row 2.** Commodity Description lives at description[] on the trade line.
 
 **Actions:**
 
@@ -114,7 +114,7 @@ Each line's declared quantity sits in one slot, `productUnitQuantity`: a number 
       └── includedTradeLineItem[]
           └── typeCode
   ```
-- **Description:** The commodity's form on this line - live animal, semen, embryo, or ova - used as a filter in the notifier UI when picking species. Resolved downstream from Defra reference data keyed on the CN code rather than entered by the trader. The live animals journey does not send it. A germinal sender may, at `typeCode` on the line with `urlId` naming the Defra `species_type` codelist. **Confirmed PIMS Commodity Species row 7.**
+- **Description:** The commodity's form on this line - live animal, semen, embryo, or ova - used as a filter in the notifier UI when picking species. Resolved downstream from Defra MDM keyed on the CN code rather than entered by the trader. The live animals journey does not send it. A germinal sender may, at `typeCode` on the line, with no `urlId`: MDM serves no list for it to be pinned against. **Confirmed PIMS Commodity Species row 7.**
 
 ## Species selection
 
@@ -324,7 +324,7 @@ Each line's declared quantity sits in one slot, `productUnitQuantity`: a number 
 
 - **PIMS field:** Means of Transport To Entry Point Document
 - **Schema path:** `specifiedConsignment.mainCarriageLogisticsTransportMovement[].transportContractRelatedReferencedDocument[]`
-- **Description:** The transport document for the leg arriving at the UK port (typically the Bill of Lading for maritime, Road Consignment Note (CMR) for road, Air Waybill for air, Rail Consignment Note for rail). Carried on each `transportContractRelatedReferencedDocument[]` entry on the relevant leg of `mainCarriageLogisticsTransportMovement[]`; each entry has a `typeCode` (per UNTDID 1001) and an `identifier` (the reference number). Find the relevant leg by matching its `arrivalEvent.occurrenceLogisticsLocation.identifier` against `unloadingBaseportLocation.identifier`, using the same deterministic rule as Arrival date at Port. V4 captures only the reference; the `typeCode` is inferred from the means of transport. **Modified PIMS row 11.** PIMS used a positional heuristic (first leg, first arrival); correct rule matches the leg's arrivalEvent.occurrenceLogisticsLocation against unloadingBaseportLocation.identifier (same rule as Arrival date at Port).
+- **Description:** The transport document for the leg arriving at the UK port (typically the Bill of Lading for maritime, Road Consignment Note (CMR) for road, Air Waybill for air, Rail Consignment Note for rail). Carried on each `transportContractRelatedReferencedDocument[]` entry on the relevant leg of `mainCarriageLogisticsTransportMovement[]`; each entry has a `typeCode` from the GBN-AG document-type codelist, with the sibling `urlId` naming that list, and an `identifier` (the reference number). Find the relevant leg by matching its `arrivalEvent.occurrenceLogisticsLocation.identifier` against `unloadingBaseportLocation.identifier`, using the same deterministic rule as Arrival date at Port. V4 captures only the reference; the `typeCode` is inferred from the means of transport. **Modified PIMS row 11.** PIMS used a positional heuristic (first leg, first arrival); correct rule matches the leg's arrivalEvent.occurrenceLogisticsLocation against unloadingBaseportLocation.identifier (same rule as Arrival date at Port).
 
 ## Accompanying Document: Type
 
@@ -402,18 +402,16 @@ Each line's declared quantity sits in one slot, `productUnitQuantity`: a number 
     "includedTradeLineItem": [
       {
         "typeCode": "LIVE_ANIMAL",
-        "urlId": "https://refdata.tbc.defra.gov.uk/species_type",
         "applicableClassification": [
-          { "systemId": "CN", "classCode": { "value": "01061900", "urlId": "https://traces-codelists.ec.europa.eu/cn" } }
+          { "systemId": "CN", "classCode": { "value": "01061900" } }
         ],
         "scientificName": "Felis catus",
         "commonName": "Cat"
       },
       {
         "typeCode": "LIVE_ANIMAL",
-        "urlId": "https://refdata.tbc.defra.gov.uk/species_type",
         "applicableClassification": [
-          { "systemId": "CN", "classCode": { "value": "01061900", "urlId": "https://traces-codelists.ec.europa.eu/cn" } }
+          { "systemId": "CN", "classCode": { "value": "01061900" } }
         ],
         "scientificName": "Mustela furo",
         "commonName": "Ferret"

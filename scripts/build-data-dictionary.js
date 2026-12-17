@@ -27,6 +27,7 @@ import { dirname, resolve as resolvePath } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { ensureRemoteJson } from "./lib/vendor.js";
+import { VOCABULARY_URL, VOCABULARY_VENDOR_PATH } from "./lib/uncefact-vocabulary.js";
 import { walkSchema } from "./data-dictionary/schema-walker.js";
 import { buildContextResolver } from "./data-dictionary/context-resolver.js";
 import { buildVocabularyLookup } from "./data-dictionary/vocabulary-lookup.js";
@@ -38,10 +39,9 @@ const REPO = resolvePath(__dirname, "..");
 
 const VENDOR_DIR = resolvePath(REPO, "build/vendor/uncefact");
 const D23B_CONTEXT_VENDORED = resolvePath(VENDOR_DIR, "unece-context-D23B.jsonld");
-const VOCAB_VENDORED = resolvePath(VENDOR_DIR, "uncefact.jsonld");
+const VOCAB_VENDORED = resolvePath(REPO, VOCABULARY_VENDOR_PATH);
 
 const D23B_CONTEXT_URL = "https://vocabulary.uncefact.org/unece-context-D23B.jsonld";
-const VOCAB_URL = "https://vocabulary.uncefact.org/unece.jsonld";
 
 async function fileExists(path) {
   try {
@@ -70,7 +70,7 @@ async function main() {
   console.log("=".repeat(70));
 
   await ensureRemoteJson(D23B_CONTEXT_URL, D23B_CONTEXT_VENDORED, "D23B context");
-  await ensureRemoteJson(VOCAB_URL, VOCAB_VENDORED, "D23B vocabulary");
+  await ensureRemoteJson(VOCABULARY_URL, VOCAB_VENDORED, "D23B vocabulary");
 
   const profileSchemaPath = resolvePath(REPO, profile.profileSchema);
   const coreSchemaPath = resolvePath(REPO, profile.coreSchema);

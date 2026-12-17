@@ -106,7 +106,7 @@
 
     "referencedDocument": {
       "type": "object",
-      "description": "A document reference: an accompanying document on `exchangedDocument.referenceDocument[]`, or a transport document on `transportContractRelatedReferencedDocument[]`. New in v0.3.0: `urlId`, naming the list `typeCode` is drawn from. An accompanying document's `typeCode` is from https://refdata.tbc.defra.gov.uk/gbn-ag-document-types (schemas/codelists/gbn-ag-document-types.json). A link to open the stored file is not part of this version.",
+      "description": "A document reference: an accompanying document on `exchangedDocument.referenceDocument[]`, or a transport document on `transportContractRelatedReferencedDocument[]`. New in v0.3.0: `urlId`, naming the list `typeCode` is drawn from. Either kind of document takes its `typeCode` from https://refdata.tbc.defra.gov.uk/gbn-ag-document-types (schemas/codelists/gbn-ag-document-types.json). A link to open the stored file is not part of this version.",
       "properties": {
         "typeCode":      { "type": "string" },
         "urlId":         { "type": "string" },
@@ -171,7 +171,7 @@
 
     "tradeCountrySubDivision": {
       "type": "object",
-      "description": "The country subdivision the animals came from, such as the Canary Islands, as the `106` (UNCL3227 location function) entry a TRACES CHED uses. Described in v0.3.0, and already true of the v0.2.0 stream: `identifier` is the MDM subdivision code, such as `ES-CN`, and `urlId` names the MDM subdivision list, https://refdata.tbc.defra.gov.uk/country_subdivisions, because those codes are not all ISO 3166-2. The region of origin code is a separate field on `tradeCountry`. A single object, as in v0.2.0. Narrower than the generic schema's `TradeCountrySubDivision`: only the `106` case is sent, so the competent-authority and customs-office cases and their `activityAuthorizedParty` list are not modelled.",
+      "description": "The country subdivision the animals came from, such as the Canary Islands, as the `106` (UNCL3227 location function) entry a TRACES CHED uses. Described in v0.3.0, and already true of the v0.2.0 stream: `identifier` is the MDM subdivision code, such as `ES-CN`, which is not always ISO 3166-2. MDM serves no list for it to be pinned against, so no `urlId` qualifies it: PIMS must ignore any `urlId` sent beside it rather than resolve it. The region of origin code is a separate field on `tradeCountry`. A single object, as in v0.2.0. Narrower than the generic schema's `TradeCountrySubDivision`: only the `106` case is sent, so the competent-authority and customs-office cases and their `activityAuthorizedParty` list are not modelled.",
       "required": ["functionTypeCode"],
       "properties": {
         "identifier": { "type": "string" },

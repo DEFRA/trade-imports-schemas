@@ -3,12 +3,14 @@
   "$id": "gbn-ag-event-notification-edited-v1.schema.json",
   "title": "GBN-AG NotificationEdited event (v1)",
   "description": "Event emitted when a GBN-AG notification is saved with no lifecycle transition. Fires on every page-by-page edit that does not change the notification status; a save that does change status emits the corresponding lifecycle event instead — a single save never emits both. The data payload is a partial snapshot: at minimum the notification identifier, the notificationStatusCode, the consignment-level originCountry, and at least one trade line carrying an applicableClassification. Sub-shapes reference gbn-ag-v1.schema.json's $defs and the core TradeCountry so canonical type changes flow through without editing this file.",
+  "version": "1.0.0",
 
   "allOf": [
     { "$ref": "profiles/imports/messaging/event-envelope-v1.schema.json" },
     {
       "type": "object",
       "properties": {
+        "aggregateId":   { "$ref": "gbn-ag-v1.schema.json#/$defs/gbnAgNotificationAggregateId" },
         "aggregateType": { "const": "Notification" },
         "subType":       { "const": "GBN-AG" },
         "eventType":     { "const": "uk.gov.defra.imports.notification.NotificationEdited" },
@@ -22,7 +24,7 @@
               "type": "object",
               "required": ["identifier", "notificationStatusCode"],
               "properties": {
-                "identifier":             { "type": "string" },
+                "identifier":             { "$ref": "gbn-ag-v1.schema.json#/$defs/gbnAgNotificationReference" },
                 "notificationStatusCode": { "type": "string" }
               }
             },

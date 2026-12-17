@@ -113,7 +113,7 @@ All three are Defra-curated lists; none exists in the EU's published codelists. 
 The TRACES Integration Gateway (TIG) team are building similar models. Three divergences are worth flagging:
 
 - Coded statements (the reason for import, the animal certification category) live on one part of the document in our schema and on a different part of the document in TRACES production data. Same data, different home.
-- Per-animal identifiers (ear tags, passports) can sit either on each individual animal (BSP-canonical placement, on `individualTradeProductInstance[]`) or as notes against the consignment line item tagged by note type (operational TRACES placement). The GBN-AG worked example currently carries both placements with the same data so the joint review with TIG can settle on a single canonical placement.
+- Per-animal identifiers (ear tags, passports) can sit either on each individual animal (BSP-canonical placement, on `individualTradeProductInstance[]`) or as notes against the consignment line item tagged by note type (operational TRACES placement). GBN-AG sends the first: an entry on the individual animal keeps the kind of identifier alongside its value, which a note carrying the bare value does not. A joint review with TIG can still settle whether the TRACES-facing profiles follow.
 - We treat the importer as a distinct party with its own slot; TRACES production data often merges the importer into the consignee.
 
 ```mermaid
