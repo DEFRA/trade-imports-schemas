@@ -56,13 +56,23 @@ schemas/
     defra-unvtd-profile-reference-data-ClassificationTreeResponse-v1.schema.json
     defra-unvtd-profile-reference-data-ClassificationSectionListResponse-v1.schema.json
     defra-unvtd-profile-reference-data-MetadataListResponse-v1.schema.json
+    events/
+      refdata-event-classification-tree-node-updated-v1.schema.json
+      refdata-event-classification-tree-updated-v1.schema.json
+      refdata-event-classification-section-list-updated-v1.schema.json
+      refdata-event-metadata-list-updated-v1.schema.json
 
 samples/
   imports/
     international/ched/json/unvtd-ched.json
     eu/intra/json/unvtd-intra.json
     gb/gbn-ag/json/gbn-ag-v1-example.json
-  reference-data/node-detail/json/unvtd-reference-data-node-detail.json
+  reference-data/
+    node-detail/json/unvtd-reference-data-node-detail.json
+    node-detail/json/events/refdata-event-classification-tree-node-updated-v1.json
+    tree/json/events/refdata-event-classification-tree-updated-v1.json
+    sections/json/events/refdata-event-classification-section-list-updated-v1.json
+    metadata/json/events/refdata-event-metadata-list-updated-v1.json
 
 docs/
   jsonld-mapping-notes.md

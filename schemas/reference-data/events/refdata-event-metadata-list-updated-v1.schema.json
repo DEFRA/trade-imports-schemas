@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "refdata-event-metadata-list-updated-v1.schema.json",
+  "title": "MetadataListUpdated event (v1)",
+  "description": "Event emitted when a TRACES metadata-list snapshot is observed or republished (for example PACKAGE_TYPE or ACCOMPANYING_DOCUMENT_TYPE). MetadataList aggregate; list kind is on subType. data is the full MetadataListResponse profile.",
+
+  "allOf": [
+    { "$ref": "profiles/imports/messaging/event-envelope-v1.schema.json" },
+    {
+      "type": "object",
+      "properties": {
+        "aggregateType": { "const": "MetadataList" },
+        "subType": {
+          "type": "string",
+          "enum": [
+            "OPERATOR_ACTIVITY_TYPE",
+            "PACKAGE_TYPE",
+            "PRODUCT_TYPE",
+            "ACCOMPANYING_DOCUMENT_TYPE",
+            "TREATMENT_TYPE",
+            "ANIMAL_GENDER",
+            "IDENTIFICATION_SYSTEM",
+            "LABORATORY_TEST_MOTIVATION",
+            "REFUSAL_REASON"
+          ],
+          "description": "Metadata list this snapshot covers. Matches data.metadataType; used as the envelope subType so consumers can filter without opening data."
+        },
+        "eventType": {
+          "const": "uk.gov.defra.trade.imports.traces.MetadataListUpdated"
+        },
+        "data": {
+          "$ref": "defra-unvtd-profile-reference-data-MetadataListResponse-v1.schema.json"
+        }
+      }
+    }
+  ]
+}
