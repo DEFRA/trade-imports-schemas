@@ -1,0 +1,54 @@
+{
+  "$schema": "refdata-event-classification-section-list-updated-v1.schema.json",
+  "eventId": "f6a7b8c9-d0e1-2345-f012-456789012345",
+  "aggregateType": "ClassificationSectionList",
+  "subType": "ReferenceDataServiceV1",
+  "aggregateId": "Imports.ClassificationSectionList.ReferenceDataServiceV1",
+  "aggregateVersion": 1,
+  "eventType": "uk.gov.defra.trade.imports.traces.ClassificationSectionListUpdated",
+  "timestamp": "2026-11-19T11:25:00.000Z",
+  "data": {
+    "source": "traces",
+    "service": "ReferenceDataServiceV1",
+    "sections": [
+      {
+        "classCode": "ACT",
+        "chapter": "veterinary",
+        "lms": true,
+        "description": "Animal act",
+        "active": true,
+        "scopes": ["EFTA", "EU"],
+        "operatorActivities": ["animal_act"]
+      },
+      {
+        "classCode": "REG-TRANS",
+        "chapter": "veterinary",
+        "lms": true,
+        "description": "Registered transporter",
+        "active": true,
+        "scopes": ["EFTA", "EU"],
+        "operatorActivities": ["registered_transporter"]
+      },
+      {
+        "classCode": "OTH-OPER",
+        "chapter": "veterinary",
+        "lms": false,
+        "description": "Other operators",
+        "active": true,
+        "scopes": ["EFTA", "EU"],
+        "operatorActivities": [
+          "animal_establishment",
+          "establishment",
+          "exporter",
+          "importer"
+        ]
+      }
+    ],
+    "retrievedAt": "2026-11-19T11:25:00.000Z"
+  },
+  "metadata": {
+    "correlationId": "cid-20261119-112500",
+    "schemaVersion": "1.0.0",
+    "schemaUri": "https://github.com/DEFRA/trade-imports-schemas/blob/main/schemas/reference-data/events/refdata-event-classification-section-list-updated-v1.schema.json"
+  }
+}

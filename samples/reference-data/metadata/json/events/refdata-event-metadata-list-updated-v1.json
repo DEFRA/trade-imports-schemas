@@ -1,0 +1,52 @@
+{
+  "$schema": "refdata-event-metadata-list-updated-v1.schema.json",
+  "eventId": "a7b8c9d0-e1f2-3456-0123-567890123456",
+  "aggregateType": "MetadataList",
+  "subType": "ACCOMPANYING_DOCUMENT_TYPE",
+  "aggregateId": "Imports.MetadataList.ACCOMPANYING_DOCUMENT_TYPE",
+  "aggregateVersion": 1,
+  "eventType": "uk.gov.defra.trade.imports.traces.MetadataListUpdated",
+  "timestamp": "2026-11-19T11:30:00.000Z",
+  "data": {
+    "source": "traces",
+    "metadataType": "ACCOMPANYING_DOCUMENT_TYPE",
+    "items": [
+      {
+        "value": "AIRWAY_BILL",
+        "active": true,
+        "displayName": "Air Waybill"
+      },
+      {
+        "value": "LANDING_BILL",
+        "active": true,
+        "displayName": "Bill of lading"
+      },
+      {
+        "value": "COMMERCIAL_INVOICE",
+        "active": true,
+        "displayName": "Commercial invoice"
+      },
+      {
+        "value": "CERTIFICATE_PHYTOSANITARY",
+        "active": true,
+        "displayName": "Phytosanitary certificate"
+      },
+      {
+        "value": "PACKING_LIST",
+        "active": true,
+        "displayName": "Packing list"
+      },
+      {
+        "value": "OTHER",
+        "active": true,
+        "displayName": "Other"
+      }
+    ],
+    "retrievedAt": "2026-11-19T11:30:00.000Z"
+  },
+  "metadata": {
+    "correlationId": "cid-20261119-113000",
+    "schemaVersion": "1.0.0",
+    "schemaUri": "https://github.com/DEFRA/trade-imports-schemas/blob/main/schemas/reference-data/events/refdata-event-metadata-list-updated-v1.schema.json"
+  }
+}

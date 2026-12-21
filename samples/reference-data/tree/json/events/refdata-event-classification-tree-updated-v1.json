@@ -1,0 +1,56 @@
+{
+  "$schema": "refdata-event-classification-tree-updated-v1.schema.json",
+  "eventId": "e5f6a7b8-c9d0-1234-ef01-345678901234",
+  "aggregateType": "ClassificationTree",
+  "subType": "intra_trade",
+  "aggregateId": "Imports.ClassificationTree.intra_trade",
+  "aggregateVersion": 1,
+  "eventType": "uk.gov.defra.trade.imports.traces.ClassificationTreeUpdated",
+  "timestamp": "2026-11-19T11:20:00.000Z",
+  "data": {
+    "source": "traces",
+    "treeId": "intra_trade",
+    "nodes": [
+      {
+        "nodeId": "R_N-10000",
+        "path": "R/N-10000",
+        "label": "LIVE ANIMALS",
+        "nodeType": "nomenclature",
+        "selectable": false,
+        "cnCode": "01",
+        "children": [
+          {
+            "nodeId": "R_N-10000_N-10065",
+            "path": "R/N-10000/N-10065",
+            "label": "Live horses, asses, mules and hinnies",
+            "nodeType": "nomenclature",
+            "selectable": false,
+            "cnCode": "0101",
+            "children": [
+              {
+                "nodeId": "R_N-10000_N-10065_L-10121_L-10301_C-11978",
+                "path": "R/N-10000/N-10065/L-10121/L-10301/C-11978",
+                "label": "Model animal health certificate for the movement between Member States of an individual equine animal not intended for slaughter (Model ‘EQUI-INTRA-IND’)",
+                "nodeType": "certificate",
+                "selectable": true,
+                "certificate": {
+                  "modelId": 11978,
+                  "shortTitle": "11978",
+                  "longTitle": "Model animal health certificate for the movement between Member States of an individual equine animal not intended for slaughter (Model ‘EQUI-INTRA-IND’)",
+                  "createdOn": "2022-04-29T13:27:48+00:00",
+                  "updatedOn": "2022-04-29T13:27:48+00:00"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "retrievedAt": "2026-11-19T11:20:00.000Z"
+  },
+  "metadata": {
+    "correlationId": "cid-20261119-112000",
+    "schemaVersion": "1.0.0",
+    "schemaUri": "https://github.com/DEFRA/trade-imports-schemas/blob/main/schemas/reference-data/events/refdata-event-classification-tree-updated-v1.schema.json"
+  }
+}

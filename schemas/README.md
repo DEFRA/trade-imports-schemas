@@ -62,6 +62,12 @@ schemas/
     defra-unvtd-profile-reference-data-ClassificationTreeResponse-v1.schema.json
     defra-unvtd-profile-reference-data-ClassificationSectionListResponse-v1.schema.json
     defra-unvtd-profile-reference-data-MetadataListResponse-v1.schema.json
+    events/
+      README.md
+      refdata-event-classification-tree-node-updated-v1.schema.json
+      refdata-event-classification-tree-updated-v1.schema.json
+      refdata-event-classification-section-list-updated-v1.schema.json
+      refdata-event-metadata-list-updated-v1.schema.json
 ```
 
 ## Core + context + profile layering
@@ -131,6 +137,10 @@ Primary sample locations:
 - `samples/imports/eu/docom/json/DOCOM.ES.2026.0000001.json` (certificate; optional inline `followUp`) and `-followup.json` (standalone Part III payload)
 - `samples/imports/gb/gbn-ag/json/gbn-ag-v1-example.json`
 - `samples/reference-data/node-detail/json/unvtd-reference-data-node-detail.json`
+- `samples/reference-data/node-detail/json/events/refdata-event-classification-tree-node-updated-v1.json`
+- `samples/reference-data/tree/json/events/refdata-event-classification-tree-updated-v1.json`
+- `samples/reference-data/sections/json/events/refdata-event-classification-section-list-updated-v1.json`
+- `samples/reference-data/metadata/json/events/refdata-event-metadata-list-updated-v1.json`
 
 ## Releases and the tag a sample names
 

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "refdata-event-classification-tree-node-updated-v1.schema.json",
+  "title": "ClassificationTreeNodeUpdated event (v1)",
+  "description": "Event emitted when a TRACES classification-tree node detail snapshot is observed or republished (for example by trade-gateway-publisher after hydrate). ClassificationTreeNode aggregate; tree is on subType (cheda | chedpp | intra_trade | …). data is the full ClassificationTreeNodeDetailResponse profile.",
+
+  "allOf": [
+    { "$ref": "profiles/imports/messaging/event-envelope-v1.schema.json" },
+    {
+      "type": "object",
+      "properties": {
+        "aggregateType": { "const": "ClassificationTreeNode" },
+        "subType": {
+          "type": "string",
+          "enum": [
+            "cheda",
+            "chedd",
+            "chedp",
+            "chedpp",
+            "coi",
+            "dispatch_authorisation",
+            "docom",
+            "eu_export",
+            "eu_import",
+            "intra_trade",
+            "journey_log",
+            "noa",
+            "phyto"
+          ],
+          "description": "TRACES classification tree this node belongs to. Matches data.treeId; used as the envelope subType so consumers can filter without opening data."
+        },
+        "eventType": {
+          "const": "uk.gov.defra.trade.imports.traces.ClassificationTreeNodeUpdated"
+        },
+        "data": {
+          "$ref": "defra-unvtd-profile-reference-data-ClassificationTreeNodeDetailResponse.schema.json"
+        }
+      }
+    }
+  ]
+}

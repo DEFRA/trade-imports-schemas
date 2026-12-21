@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "refdata-event-classification-section-list-updated-v1.schema.json",
+  "title": "ClassificationSectionListUpdated event (v1)",
+  "description": "Event emitted when a TRACES classification-section list snapshot is observed or republished. ClassificationSectionList aggregate; subType is the TRACES (or MDM) service that produced the list. data is the full ClassificationSectionListResponse profile.",
+
+  "allOf": [
+    { "$ref": "profiles/imports/messaging/event-envelope-v1.schema.json" },
+    {
+      "type": "object",
+      "properties": {
+        "aggregateType": { "const": "ClassificationSectionList" },
+        "subType": {
+          "type": "string",
+          "enum": [
+            "ChedReferenceDataServiceV01",
+            "ReferenceDataServiceV1",
+            "EuImportReferenceDataServiceV01",
+            "mdm"
+          ],
+          "description": "Service that produced this section list. Matches data.service; used as the envelope subType so consumers can filter without opening data."
+        },
+        "eventType": {
+          "const": "uk.gov.defra.trade.imports.traces.ClassificationSectionListUpdated"
+        },
+        "data": {
+          "$ref": "defra-unvtd-profile-reference-data-ClassificationSectionListResponse-v1.schema.json"
+        }
+      }
+    }
+  ]
+}
