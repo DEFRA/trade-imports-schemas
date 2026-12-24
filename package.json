@@ -33,6 +33,6 @@
     "fast-xml-parser": "^5.12.1"
   },
   "devDependencies": {
-    "audit-ci": "7.1.1"
+    "audit-ci": "8.0.1"
   }
 }
