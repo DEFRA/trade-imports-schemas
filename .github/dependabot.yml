@@ -9,33 +9,7 @@ updates:
     directory: /
     open-pull-requests-limit: 10
 
-    # Dependabot puts a dependency in the first group it matches, so each
-    # coupled set comes before the catch-all. A set takes every update type,
-    # so even a major arrives as one PR for the whole set.
     groups:
-      # neostandard and the plugins declare eslint as a peer, so bumping
-      # eslint alone leaves an install that npm refuses or a config that no
-      # longer loads.
-      eslint:
-        applies-to: version-updates
-        patterns:
-          - 'eslint'
-          - '@eslint/*'
-          - 'eslint-plugin-*'
-          - 'eslint-config-*'
-          - 'neostandard'
-          - 'globals'
-          - 'typescript-eslint'
-          - '@typescript-eslint/*'
-
-      # @vitest/coverage-v8 and the other @vitest packages pin the exact
-      # vitest version they were released with.
-      vitest:
-        applies-to: version-updates
-        patterns:
-          - 'vitest'
-          - '@vitest/*'
-
       # One rolling PR for every other patch and minor bump. Majors match no
       # group, so Dependabot raises each one on its own: they are the
       # likeliest to break, and the nightly job reads their changelogs before
